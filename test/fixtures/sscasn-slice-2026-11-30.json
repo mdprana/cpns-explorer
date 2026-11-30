@@ -1,0 +1,190 @@
+{
+  "status": 200,
+  "error": false,
+  "message": "success",
+  "data": [
+    {
+      "id": "00261547-6a04-4ea1-adc5-eb20c1e42ddc",
+      "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+      "nama_event": "Seleksi CASN Nasional 2026",
+      "rekrutmen_id": "2ebb3c7c-e7db-11f1-961f-005056b4b9fa",
+      "instansi": "Badan Gizi Nasional",
+      "jenis_pengadaan": "CPNS",
+      "jenis_formasi": "UMUM",
+      "periode": 1,
+      "jabatan_kode": "JP4291044",
+      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "group_pendidikan": "Diploma IV | S-1/Sarjana",
+      "nama_pendidikan": "D-IV AKUNTANSI | S-1 SISTEM INFORMASI | S-1 TEKNIK INFORMATIKA | S-1 AKUNTANSI | S-1 ILMU EKONOMI | S-1 EKONOMI | S-1 MANAJEMEN | S-1 HUKUM | S-1 EKONOMI PEMBANGUNAN | S-1 TEKNOLOGI INFORMASI | S-1 ADMINISTRASI PUBLIK | S-1 ILMU HUKUM | S-1 ILMU PEMERINTAHAN",
+      "lokasi_formasi": "Badan Gizi Nasional | KPPG Kelas II Penajam Paser Utara | Subbagian Tata Usaha KPPG Kelas II Penajam Paser Utara",
+      "is_disabilitas": "0",
+      "jumlah": 3,
+      "usia_min": 18,
+      "usia_max": 35,
+      "jobdesc": "Melakukan penelaahan teknis kebijakan, pengumpulan dan pengolahan data, serta penyusunan bahan rekomendasi di bidang urusan tata usaha, kepegawaian, keuangan, kearsipan, rumah tangga, dan pelaporan pada KPPG Kelas II Penajam Paser Utara, Badan Gizi Nasional, sesuai uraian tugas jabatan pelaksana.",
+      "penghasilan_min": 6360320,
+      "penghasilan_max": 7700650,
+      "is_butuh_str": null,
+      "persyaratan": [
+        {
+          "id": "85a205d6-6feb-4923-90a8-32001989e779",
+          "nama": "Surat Pernyataan Kesediaan Penempatan",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "de7b4e8b-e980-11f1-bd99-005056b4a4bf",
+          "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "de7be969-e980-11f1-bd99-005056b4a4bf",
+          "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        }
+      ]
+    },
+    {
+      "id": "00d826eb-93f7-4b7d-ad69-e7fb6e286da1",
+      "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+      "nama_event": "Seleksi CASN Nasional 2026",
+      "rekrutmen_id": "2ebb3c7c-e7db-11f1-961f-005056b4b9fa",
+      "instansi": "Badan Gizi Nasional",
+      "jenis_pengadaan": "CPNS",
+      "jenis_formasi": "UMUM",
+      "periode": 1,
+      "jabatan_kode": "JP4291044",
+      "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+      "group_pendidikan": "Diploma IV | S-1/Sarjana",
+      "nama_pendidikan": "D-IV AKUNTANSI | S-1 SISTEM INFORMASI | S-1 TEKNIK INFORMATIKA | S-1 AKUNTANSI | S-1 ILMU EKONOMI | S-1 EKONOMI | S-1 MANAJEMEN | S-1 HUKUM | S-1 EKONOMI PEMBANGUNAN | S-1 TEKNOLOGI INFORMASI | S-1 ADMINISTRASI PUBLIK | S-1 ILMU HUKUM | S-1 ILMU PEMERINTAHAN",
+      "lokasi_formasi": "Badan Gizi Nasional | KPPG Kelas II Halmahera Utara | Subbagian Tata Usaha KPPG Kelas II Halmahera Utara",
+      "is_disabilitas": "0",
+      "jumlah": 3,
+      "usia_min": 18,
+      "usia_max": 35,
+      "jobdesc": "Melakukan penelaahan teknis kebijakan, pengumpulan dan pengolahan data, serta penyusunan bahan rekomendasi di bidang urusan tata usaha, kepegawaian, keuangan, kearsipan, rumah tangga, dan pelaporan pada KPPG Kelas II Halmahera Utara, Badan Gizi Nasional, sesuai uraian tugas jabatan pelaksana.",
+      "penghasilan_min": 6360320,
+      "penghasilan_max": 7700650,
+      "is_butuh_str": null,
+      "persyaratan": [
+        {
+          "id": "85a205d6-6feb-4923-90a8-32001989e779",
+          "nama": "Surat Pernyataan Kesediaan Penempatan",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "de7b4e8b-e980-11f1-bd99-005056b4a4bf",
+          "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "de7be969-e980-11f1-bd99-005056b4a4bf",
+          "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        }
+      ]
+    },
+    {
+      "id": "64f5bb1d-c159-11f1-bd99-005056b4a4bf",
+      "event_id": "01a10b29-e7be-70f1-bf52-9abbb8d40000",
+      "nama_event": "Seleksi CASN Guru Agama Sekolah Rakyat 2026",
+      "rekrutmen_id": "01a10b2b-fb2d-70d7-ad72-b1736a4b86dd",
+      "instansi": "Kementerian Sosial",
+      "jenis_pengadaan": "PPPK Guru",
+      "jenis_formasi": "UMUM",
+      "periode": 1,
+      "jabatan_kode": "JF0000418-79",
+      "nama_jabatan": "Guru Ahli Pertama - GURU AGAMA BUDHA DAN BUDI PEKERTI",
+      "group_pendidikan": null,
+      "nama_pendidikan": null,
+      "lokasi_formasi": "Kab. Temanggung",
+      "is_disabilitas": null,
+      "jumlah": 1,
+      "usia_min": 20,
+      "usia_max": 50,
+      "jobdesc": null,
+      "penghasilan_min": null,
+      "penghasilan_max": null,
+      "is_butuh_str": null,
+      "persyaratan": [
+        {
+          "id": "06a7aaab-c159-11f1-bd99-005056b4a4bf",
+          "nama": "Pasfoto formal berwarna dan terbaru paling lama 6 (enam) bulan terakhir ukuran 4 x 6 dengan ketentuan berlatar belakang merah, berpakaian rapi menggunakan kemeja, wajah terlihat jelas, menghadap ke depan, seorang diri, dan bukan swafoto.",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "06a7aacc-c159-11f1-bd99-005056b4a4bf",
+          "nama": "Ijazah asli (bukan legalisir) sesuai dengan kualifikasi pendidikan dan persyaratan pada formasi jabatan yang dilamar. Bagi lulusan perguruan tinggi luar negeri wajib melampirkan ijazah yang telah disetarakan oleh Kementerian yang membidangi Pendidikan Tinggi atau yang membidangi Pendidikan Tinggi Agama (Scan berwarna)",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "06a7aad1-c159-11f1-bd99-005056b4a4bf",
+          "nama": "Transkrip nilai asli (bukan legalisir) yang memberikan informasi Indeks Prestasi Kumulatif (IPK). Bagi lulusan perguruan tinggi luar negeri terdapat konversi nilai IPK pada surat penyetaraan dari Kementerian yang membidangi Pendidikan Tinggi atau yang membidangi Pendidikan Tinggi Agama (Scan berwarna)",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "06a7aad7-c159-11f1-bd99-005056b4a4bf",
+          "nama": "Surat Lamaran diketik menggunakan komputer yang ditujukan kepada Menteri Sosial di Jakarta dan ditandatangani oleh pelamar dengan dengan pena bertinta hitam, dan dibubuhi materai tempel atau e-meterai Rp.10.000,- (Scan berwarna)",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "06a7aaf8-c159-11f1-bd99-005056b4a4bf",
+          "nama": "Surat Pernyataan 10 (sepuluh) poin diketik menggunakan komputer dan ditandatangani oleh pelamar dengan pena bertinta hitam dan dibubuhi materai tempel atau e-meterai Rp.10.000,- (Scan berwarna)",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        },
+        {
+          "id": "06a7aafc-c159-11f1-bd99-005056b4a4bf",
+          "nama": "(1) Khusus bagi pelamar yang <b>tidak aktif mengajar</b> sebagai Guru Pendidikan Agama di Sekolah Rakyat wajib mengunggah: \r\n- <b>Surat Keterangan Pengalaman Mengajar</b> minimal 2 (dua) tahun secara kumulatif yang ditandatangani oleh Kepala Sekolah dan/atau Ketua Yayasan dan,\r\n- <b>Surat Izin Mengikuti Seleksi</b> Pegawai Pemerintah dengan Perjanjian Kerja Jabatan Fungsional Guru Pendidikan Agama dari Kepala Sekolah/Ketua Yayasan/Kepala Dinas Pendidikan/Kepala Kantor Wilayah. \r\n(dibuat menjadi 1 (satu) dokumen digital (file) scan berwarna); atau \r\n\r\n(2) Khusus bagi Pelamar yang <b>masih aktif mengajar</b> sebagai Guru Pendidikan Agama di Sekolah Rakyat wajib mengunggah: \r\n- <b>Surat Keterangan Aktif Mengajar sebagai Guru Pendidikan Agama di Sekolah Rakyat</b> minimal 1 (satu) tahun yang ditandatangani oleh Kepala Sekolah Rakyat dan,\r\n- <b>Surat Penugasan dari Kementerian Agama.\r\n(dibuat menjadi 1 (satu) dokumen digital (file) scan berwarna).",
+          "mandatory": 1,
+          "jenis_formasi_id": null,
+          "jenis_formasi_nama": null,
+          "jabatan_id": null,
+          "lokasi_formasi_id": null
+        }
+      ]
+    }
+  ]
+}

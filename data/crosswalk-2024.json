@@ -1,0 +1,8 @@
+{
+ "method": "exact instansi+jabatan_kode+jenis_formasi+lokasi label; ambiguous/unmapped = unavailable",
+ "snapshot": "sscasn-raw-2026-11-30.json",
+ "map": {
+  "470dd802-2af2-46c3-b037-00627e98d58d": "H1-b38",
+  "e920d6f9-d30b-4f8e-96f6-e07f51c48254": "H1-b22"
+ }
+}

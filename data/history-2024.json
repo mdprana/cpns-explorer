@@ -1,0 +1,4433 @@
+{
+ "generated": "2026-11-30",
+ "min_n": 3,
+ "sources": {
+  "H1": {
+   "instansi": "Kementerian Keuangan",
+   "stage": "SKD saja (Lampiran I Hasil SKD)",
+   "year": 2024,
+   "sha256": "2dcb3dfff3dbfaa0d3c7adefef10905546510c5462a410764e3820c09c2b82c3",
+   "population": "peserta SKD setelah seleksi administrasi; skor dari hadir"
+  },
+  "H2": {
+   "instansi": "Mahkamah Agung RI",
+   "stage": "Integrasi SKD+SKB pra-sanggah",
+   "year": 2024,
+   "url": "https://www.mahkamahagung.go.id/files/20250109151158_Lampiran_II_Rincian_Hasil_Integrasi_SKD_dan_SKB_Pengadaan_PNS_MA_TA_2024.pdf",
+   "population": "peserta SKB; TH dikecualikan"
+  },
+  "H3": {
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "stage": "Integrasi SKD+SKB pra-sanggah",
+   "year": 2024,
+   "url": "https://serumpun.babelprov.go.id/sites/default/files/dokumen/pengumuman/Pengumuman%20hasil%20Integrasi%20Nilai%20SKD%20dan%20SKB%20CPNS%20Tahun%202024.pdf",
+   "population": "peserta SKB; TH dikecualikan"
+  }
+ },
+ "groups": [
+  {
+   "id": "H1-b1",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050225",
+   "lokasi_label": "Kementerian Keuangan | Direktorat Jenderal Pajak | Direktorat Perpajakan Internasional | Subdirektorat Perjanjian dan Kerja Sama Perpajakan Internasional | Subbagian Tata Usaha",
+   "jenis_formasi": "UMUM",
+   "block": 1,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 16,
+    "peserta_skd": 47,
+    "hadir": 44,
+    "tidak_hadir": 3,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 47,
+    "lolos_pg": 19,
+    "peserta_skb": 19
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 2.94,
+    "hadir_per_formasi": 2.75
+   },
+   "scores": {
+    "skd_total": {
+     "n": 44,
+     "missing": 0,
+     "mean": 343.159,
+     "median": 345.5,
+     "min": 256,
+     "max": 425
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 19,
+     "value": 329
+    }
+   }
+  },
+  {
+   "id": "H1-b2",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 2,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 82,
+    "peserta_skd": 72,
+    "hadir": 69,
+    "tidak_hadir": 3,
+    "skor_2023_dipakai": 3,
+    "skor_2024": 69,
+    "lolos_pg": 38,
+    "peserta_skb": 38
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.88,
+    "hadir_per_formasi": 0.84
+   },
+   "scores": {
+    "skd_total": {
+     "n": 69,
+     "missing": 0,
+     "mean": 351.391,
+     "median": 356,
+     "min": 174,
+     "max": 492
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 38,
+     "value": 335
+    }
+   }
+  },
+  {
+   "id": "H1-b3",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 3,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 5,
+    "peserta_skd": 1,
+    "hadir": 1,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 1,
+    "lolos_pg": 0,
+    "peserta_skb": 0
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.2,
+    "hadir_per_formasi": 0.2
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 0,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b4",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "block": 4,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 1,
+    "hadir": 1,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 1,
+    "lolos_pg": 1,
+    "peserta_skb": 1
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.5,
+    "hadir_per_formasi": 0.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b5",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 5,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 0,
+    "hadir": 0,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 0,
+    "lolos_pg": 0,
+    "peserta_skb": 0
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.0,
+    "hadir_per_formasi": 0.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 0,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 0,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b6",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 6,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 60,
+    "hadir": 53,
+    "tidak_hadir": 7,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 60,
+    "lolos_pg": 27,
+    "peserta_skb": 18
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 10.0,
+    "hadir_per_formasi": 8.83
+   },
+   "scores": {
+    "skd_total": {
+     "n": 53,
+     "missing": 0,
+     "mean": 335.792,
+     "median": 341,
+     "min": 232,
+     "max": 440
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 18,
+     "value": 357
+    }
+   }
+  },
+  {
+   "id": "H1-b7",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4088088",
+   "jabatan": "PENGELOLA KEPROTOKOLAN",
+   "lokasi_kode": "30050405",
+   "lokasi_label": "Kementerian Keuangan | Direktorat Jenderal Bea dan Cukai | Direktorat Komunikasi dan Bimbingan Pengguna Jasa | Subdirektorat Strategi Komunikasi, Monitoring dan Evaluasi | Subbagian Tata Usaha",
+   "jenis_formasi": "UMUM",
+   "block": 7,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 10,
+    "peserta_skd": 19,
+    "hadir": 18,
+    "tidak_hadir": 1,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 19,
+    "lolos_pg": 7,
+    "peserta_skb": 7
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 1.9,
+    "hadir_per_formasi": 1.8
+   },
+   "scores": {
+    "skd_total": {
+     "n": 18,
+     "missing": 0,
+     "mean": 336.0,
+     "median": 336.5,
+     "min": 284,
+     "max": 380
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 7,
+     "value": 344
+    }
+   }
+  },
+  {
+   "id": "H1-b8",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4198960",
+   "jabatan": "PETUGAS OPERASI DAN PEMELIHARAAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 8,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 107,
+    "peserta_skd": 9476,
+    "hadir": 8466,
+    "tidak_hadir": 1010,
+    "skor_2023_dipakai": 114,
+    "skor_2024": 9362,
+    "lolos_pg": 3113,
+    "peserta_skb": 321
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 88.56,
+    "hadir_per_formasi": 79.12
+   },
+   "scores": {
+    "skd_total": {
+     "n": 8466,
+     "missing": 0,
+     "mean": 326.805,
+     "median": 326.0,
+     "min": 63,
+     "max": 472
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 321,
+     "value": 416
+    }
+   }
+  },
+  {
+   "id": "H1-b9",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 9,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 320,
+    "hadir": 259,
+    "tidak_hadir": 61,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 319,
+    "lolos_pg": 94,
+    "peserta_skb": 6
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 160.0,
+    "hadir_per_formasi": 129.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 259,
+     "missing": 0,
+     "mean": 326.892,
+     "median": 325,
+     "min": 175,
+     "max": 431
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 6,
+     "value": 418
+    }
+   }
+  },
+  {
+   "id": "H1-b10",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 10,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 126,
+    "peserta_skd": 2001,
+    "hadir": 1838,
+    "tidak_hadir": 163,
+    "skor_2023_dipakai": 31,
+    "skor_2024": 1970,
+    "lolos_pg": 1058,
+    "peserta_skb": 378
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 15.88,
+    "hadir_per_formasi": 14.59
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1838,
+     "missing": 0,
+     "mean": 354.255,
+     "median": 357.0,
+     "min": 186,
+     "max": 472
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 378,
+     "value": 394
+    }
+   }
+  },
+  {
+   "id": "H1-b11",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 11,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 407,
+    "hadir": 354,
+    "tidak_hadir": 53,
+    "skor_2023_dipakai": 4,
+    "skor_2024": 403,
+    "lolos_pg": 169,
+    "peserta_skb": 18
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 67.83,
+    "hadir_per_formasi": 59.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 354,
+     "missing": 0,
+     "mean": 342.486,
+     "median": 342.0,
+     "min": 215,
+     "max": 447
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 18,
+     "value": 421
+    }
+   }
+  },
+  {
+   "id": "H1-b12",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 12,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 9,
+    "peserta_skd": 829,
+    "hadir": 732,
+    "tidak_hadir": 97,
+    "skor_2023_dipakai": 2,
+    "skor_2024": 827,
+    "lolos_pg": 325,
+    "peserta_skb": 27
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 92.11,
+    "hadir_per_formasi": 81.33
+   },
+   "scores": {
+    "skd_total": {
+     "n": 732,
+     "missing": 0,
+     "mean": 337.999,
+     "median": 338.0,
+     "min": 190,
+     "max": 481
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 27,
+     "value": 425
+    }
+   }
+  },
+  {
+   "id": "H1-b13",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 13,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 2,
+    "hadir": 2,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 2,
+    "lolos_pg": 1,
+    "peserta_skb": 1
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 2.0,
+    "hadir_per_formasi": 2.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b14",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 14,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 3,
+    "peserta_skd": 16,
+    "hadir": 14,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 15,
+    "lolos_pg": 8,
+    "peserta_skb": 8
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 5.33,
+    "hadir_per_formasi": 4.67
+   },
+   "scores": {
+    "skd_total": {
+     "n": 14,
+     "missing": 0,
+     "mean": 332.071,
+     "median": 324.0,
+     "min": 276,
+     "max": 427
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 8,
+     "value": 299
+    }
+   }
+  },
+  {
+   "id": "H1-b15",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "block": 15,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 3,
+    "peserta_skd": 15,
+    "hadir": 14,
+    "tidak_hadir": 1,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 15,
+    "lolos_pg": 4,
+    "peserta_skb": 4
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 5.0,
+    "hadir_per_formasi": 4.67
+   },
+   "scores": {
+    "skd_total": {
+     "n": 14,
+     "missing": 0,
+     "mean": 294.214,
+     "median": 307.5,
+     "min": 208,
+     "max": 362
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 4,
+     "value": 293
+    }
+   }
+  },
+  {
+   "id": "H1-b16",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "LULUSAN TERBAIK",
+   "block": 16,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 37,
+    "hadir": 28,
+    "tidak_hadir": 9,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 37,
+    "lolos_pg": 24,
+    "peserta_skb": 6
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 18.5,
+    "hadir_per_formasi": 14.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 28,
+     "missing": 0,
+     "mean": 387.464,
+     "median": 391.0,
+     "min": 317,
+     "max": 453
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 6,
+     "value": 422
+    }
+   }
+  },
+  {
+   "id": "H1-b17",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 17,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 25,
+    "hadir": 23,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 25,
+    "lolos_pg": 10,
+    "peserta_skb": 10
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 6.25,
+    "hadir_per_formasi": 5.75
+   },
+   "scores": {
+    "skd_total": {
+     "n": 23,
+     "missing": 0,
+     "mean": 338.783,
+     "median": 332,
+     "min": 242,
+     "max": 407
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 10,
+     "value": 340
+    }
+   }
+  },
+  {
+   "id": "H1-b18",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050610",
+   "lokasi_label": "Direktorat Jenderal Kekayaan Negara (DJKN)",
+   "jenis_formasi": "UMUM",
+   "block": 18,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 29,
+    "peserta_skd": 3631,
+    "hadir": 3180,
+    "tidak_hadir": 451,
+    "skor_2023_dipakai": 14,
+    "skor_2024": 3617,
+    "lolos_pg": 1436,
+    "peserta_skb": 88
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 125.21,
+    "hadir_per_formasi": 109.66
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3180,
+     "missing": 0,
+     "mean": 339.068,
+     "median": 339.0,
+     "min": 172,
+     "max": 458
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 88,
+     "value": 423
+    }
+   }
+  },
+  {
+   "id": "H1-b19",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 19,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 3,
+    "peserta_skd": 19,
+    "hadir": 17,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 19,
+    "lolos_pg": 10,
+    "peserta_skb": 9
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 6.33,
+    "hadir_per_formasi": 5.67
+   },
+   "scores": {
+    "skd_total": {
+     "n": 17,
+     "missing": 0,
+     "mean": 338.647,
+     "median": 328,
+     "min": 250,
+     "max": 397
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 9,
+     "value": 328
+    }
+   }
+  },
+  {
+   "id": "H1-b20",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 20,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 3,
+    "peserta_skd": 86,
+    "hadir": 75,
+    "tidak_hadir": 11,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 85,
+    "lolos_pg": 37,
+    "peserta_skb": 9
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 28.67,
+    "hadir_per_formasi": 25.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 75,
+     "missing": 0,
+     "mean": 336.627,
+     "median": 342,
+     "min": 232,
+     "max": 441
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 9,
+     "value": 383
+    }
+   }
+  },
+  {
+   "id": "H1-b21",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4200321",
+   "jabatan": "FASILITATOR PEMERINTAHAN",
+   "lokasi_kode": "30050584",
+   "lokasi_label": "Kementerian Keuangan | Direktorat Jenderal Pengelolaan Pembiayaan Dan Risiko | Direktorat Pembiayaan Syariah | Subdirektorat Peraturan dan 1 Analisis Hukum Keuangan Syariah | Seksi Analisis Kesesuaian Syariah dan Dokumen Hukum Surat Berharga Syariah Negara",
+   "jenis_formasi": "UMUM",
+   "block": 21,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 37,
+    "hadir": 28,
+    "tidak_hadir": 9,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 37,
+    "lolos_pg": 13,
+    "peserta_skb": 3
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 37.0,
+    "hadir_per_formasi": 28.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 28,
+     "missing": 0,
+     "mean": 332.821,
+     "median": 336.5,
+     "min": 214,
+     "max": 441
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 3,
+     "value": 389
+    }
+   }
+  },
+  {
+   "id": "H1-b22",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4214688",
+   "jabatan": "KELASI KAPAL KELAS I",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 22,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 114,
+    "peserta_skd": 905,
+    "hadir": 744,
+    "tidak_hadir": 161,
+    "skor_2023_dipakai": 7,
+    "skor_2024": 898,
+    "lolos_pg": 110,
+    "peserta_skb": 110
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 7.94,
+    "hadir_per_formasi": 6.53
+   },
+   "scores": {
+    "skd_total": {
+     "n": 744,
+     "missing": 0,
+     "mean": 294.503,
+     "median": 294.0,
+     "min": 54,
+     "max": 434
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 110,
+     "value": 326
+    }
+   }
+  },
+  {
+   "id": "H1-b23",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4214688",
+   "jabatan": "KELASI KAPAL KELAS I",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "block": 23,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 10,
+    "hadir": 8,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 10,
+    "lolos_pg": 0,
+    "peserta_skb": 0
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 1.67,
+    "hadir_per_formasi": 1.33
+   },
+   "scores": {
+    "skd_total": {
+     "n": 8,
+     "missing": 0,
+     "mean": 236.0,
+     "median": 242.5,
+     "min": 198,
+     "max": 268
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 0,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b24",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4221785",
+   "jabatan": "PAWANG ANJING PELACAK",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 24,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 35,
+    "peserta_skd": 1085,
+    "hadir": 975,
+    "tidak_hadir": 110,
+    "skor_2023_dipakai": 19,
+    "skor_2024": 1066,
+    "lolos_pg": 311,
+    "peserta_skb": 105
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 31.0,
+    "hadir_per_formasi": 27.86
+   },
+   "scores": {
+    "skd_total": {
+     "n": 975,
+     "missing": 0,
+     "mean": 317.067,
+     "median": 317,
+     "min": 156,
+     "max": 454
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 105,
+     "value": 378
+    }
+   }
+  },
+  {
+   "id": "H1-b25",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4221785",
+   "jabatan": "PAWANG ANJING PELACAK",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 25,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 10,
+    "peserta_skd": 84,
+    "hadir": 74,
+    "tidak_hadir": 10,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 83,
+    "lolos_pg": 17,
+    "peserta_skb": 17
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 8.4,
+    "hadir_per_formasi": 7.4
+   },
+   "scores": {
+    "skd_total": {
+     "n": 74,
+     "missing": 0,
+     "mean": 311.189,
+     "median": 309.0,
+     "min": 212,
+     "max": 418
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 17,
+     "value": 327
+    }
+   }
+  },
+  {
+   "id": "H1-b26",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 26,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 8,
+    "peserta_skd": 265,
+    "hadir": 239,
+    "tidak_hadir": 26,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 264,
+    "lolos_pg": 124,
+    "peserta_skb": 24
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 33.12,
+    "hadir_per_formasi": 29.88
+   },
+   "scores": {
+    "skd_total": {
+     "n": 239,
+     "missing": 0,
+     "mean": 346.105,
+     "median": 349,
+     "min": 215,
+     "max": 474
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 24,
+     "value": 405
+    }
+   }
+  },
+  {
+   "id": "H1-b27",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 27,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 5,
+    "hadir": 4,
+    "tidak_hadir": 1,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 5,
+    "lolos_pg": 2,
+    "peserta_skb": 2
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 5.0,
+    "hadir_per_formasi": 4.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 4,
+     "missing": 0,
+     "mean": 355.5,
+     "median": 364.5,
+     "min": 305,
+     "max": 388
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b28",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 28,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 156,
+    "hadir": 128,
+    "tidak_hadir": 28,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 156,
+    "lolos_pg": 111,
+    "peserta_skb": 12
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 39.0,
+    "hadir_per_formasi": 32.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 128,
+     "missing": 0,
+     "mean": 396.883,
+     "median": 404.5,
+     "min": 256,
+     "max": 473
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 12,
+     "value": 434
+    }
+   }
+  },
+  {
+   "id": "H1-b29",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 29,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 20,
+    "peserta_skd": 1005,
+    "hadir": 818,
+    "tidak_hadir": 187,
+    "skor_2023_dipakai": 3,
+    "skor_2024": 1002,
+    "lolos_pg": 492,
+    "peserta_skb": 60
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 50.25,
+    "hadir_per_formasi": 40.9
+   },
+   "scores": {
+    "skd_total": {
+     "n": 818,
+     "missing": 0,
+     "mean": 360.93,
+     "median": 364.5,
+     "min": 185,
+     "max": 465
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 60,
+     "value": 424
+    }
+   }
+  },
+  {
+   "id": "H1-b30",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 30,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 10,
+    "peserta_skd": 543,
+    "hadir": 466,
+    "tidak_hadir": 77,
+    "skor_2023_dipakai": 2,
+    "skor_2024": 541,
+    "lolos_pg": 281,
+    "peserta_skb": 30
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 54.3,
+    "hadir_per_formasi": 46.6
+   },
+   "scores": {
+    "skd_total": {
+     "n": 466,
+     "missing": 0,
+     "mean": 363.382,
+     "median": 364.5,
+     "min": 226,
+     "max": 458
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 30,
+     "value": 433
+    }
+   }
+  },
+  {
+   "id": "H1-b31",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 31,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 7,
+    "peserta_skd": 335,
+    "hadir": 289,
+    "tidak_hadir": 46,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 335,
+    "lolos_pg": 220,
+    "peserta_skb": 21
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 47.86,
+    "hadir_per_formasi": 41.29
+   },
+   "scores": {
+    "skd_total": {
+     "n": 289,
+     "missing": 0,
+     "mean": 381.72,
+     "median": 386,
+     "min": 254,
+     "max": 471
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 21,
+     "value": 438
+    }
+   }
+  },
+  {
+   "id": "H1-b32",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 32,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 132,
+    "hadir": 111,
+    "tidak_hadir": 21,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 132,
+    "lolos_pg": 81,
+    "peserta_skb": 12
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 33.0,
+    "hadir_per_formasi": 27.75
+   },
+   "scores": {
+    "skd_total": {
+     "n": 111,
+     "missing": 0,
+     "mean": 376.351,
+     "median": 377,
+     "min": 259,
+     "max": 463
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 12,
+     "value": 422
+    }
+   }
+  },
+  {
+   "id": "H1-b33",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 33,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 134,
+    "hadir": 116,
+    "tidak_hadir": 18,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 134,
+    "lolos_pg": 80,
+    "peserta_skb": 18
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 22.33,
+    "hadir_per_formasi": 19.33
+   },
+   "scores": {
+    "skd_total": {
+     "n": 116,
+     "missing": 0,
+     "mean": 372.509,
+     "median": 379.5,
+     "min": 238,
+     "max": 467
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 18,
+     "value": 420
+    }
+   }
+  },
+  {
+   "id": "H1-b34",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 34,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 10,
+    "peserta_skd": 219,
+    "hadir": 184,
+    "tidak_hadir": 35,
+    "skor_2023_dipakai": 3,
+    "skor_2024": 216,
+    "lolos_pg": 110,
+    "peserta_skb": 30
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 21.9,
+    "hadir_per_formasi": 18.4
+   },
+   "scores": {
+    "skd_total": {
+     "n": 184,
+     "missing": 0,
+     "mean": 360.06,
+     "median": 362.5,
+     "min": 228,
+     "max": 455
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 30,
+     "value": 411
+    }
+   }
+  },
+  {
+   "id": "H1-b35",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 35,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 190,
+    "hadir": 174,
+    "tidak_hadir": 16,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 190,
+    "lolos_pg": 103,
+    "peserta_skb": 18
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 31.67,
+    "hadir_per_formasi": 29.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 174,
+     "missing": 0,
+     "mean": 359.684,
+     "median": 362.5,
+     "min": 236,
+     "max": 467
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 18,
+     "value": 426
+    }
+   }
+  },
+  {
+   "id": "H1-b36",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 36,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 7,
+    "peserta_skd": 230,
+    "hadir": 205,
+    "tidak_hadir": 25,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 229,
+    "lolos_pg": 137,
+    "peserta_skb": 21
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 32.86,
+    "hadir_per_formasi": 29.29
+   },
+   "scores": {
+    "skd_total": {
+     "n": 205,
+     "missing": 0,
+     "mean": 366.644,
+     "median": 367,
+     "min": 252,
+     "max": 457
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 21,
+     "value": 416
+    }
+   }
+  },
+  {
+   "id": "H1-b37",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291179",
+   "jabatan": "FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 37,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 5,
+    "peserta_skd": 206,
+    "hadir": 176,
+    "tidak_hadir": 30,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 206,
+    "lolos_pg": 143,
+    "peserta_skb": 15
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 41.2,
+    "hadir_per_formasi": 35.2
+   },
+   "scores": {
+    "skd_total": {
+     "n": 176,
+     "missing": 0,
+     "mean": 387.398,
+     "median": 394.5,
+     "min": 270,
+     "max": 467
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 15,
+     "value": 440
+    }
+   }
+  },
+  {
+   "id": "H1-b38",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291186",
+   "jabatan": "JURU MESIN KAPAL KELAS I",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 38,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 93,
+    "peserta_skd": 545,
+    "hadir": 423,
+    "tidak_hadir": 122,
+    "skor_2023_dipakai": 4,
+    "skor_2024": 541,
+    "lolos_pg": 56,
+    "peserta_skb": 56
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 5.86,
+    "hadir_per_formasi": 4.55
+   },
+   "scores": {
+    "skd_total": {
+     "n": 423,
+     "missing": 0,
+     "mean": 289.676,
+     "median": 286,
+     "min": 136,
+     "max": 437
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 56,
+     "value": 314
+    }
+   }
+  },
+  {
+   "id": "H1-b39",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291186",
+   "jabatan": "JURU MESIN KAPAL KELAS I",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "block": 39,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 2,
+    "hadir": 2,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 2,
+    "lolos_pg": 0,
+    "peserta_skb": 0
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.5,
+    "hadir_per_formasi": 0.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 0,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b40",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291217",
+   "jabatan": "PENATA KEPROTOKOLAN",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 40,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 188,
+    "hadir": 171,
+    "tidak_hadir": 17,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 187,
+    "lolos_pg": 97,
+    "peserta_skb": 6
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 94.0,
+    "hadir_per_formasi": 85.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 171,
+     "missing": 0,
+     "mean": 348.667,
+     "median": 352,
+     "min": 194,
+     "max": 454
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 6,
+     "value": 420
+    }
+   }
+  },
+  {
+   "id": "H1-b41",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291217",
+   "jabatan": "PENATA KEPROTOKOLAN",
+   "lokasi_kode": "30050399",
+   "lokasi_label": "Kementerian Keuangan | Direktorat Jenderal Bea dan Cukai | Direktorat Kerja Sama Internasional Kepabeanan dan Cukai | Subdirektorat Kerja Sama Internasional Kepabeanan dan Cukai I | Subbagian Tata Usaha",
+   "jenis_formasi": "UMUM",
+   "block": 41,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 230,
+    "hadir": 209,
+    "tidak_hadir": 21,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 229,
+    "lolos_pg": 128,
+    "peserta_skb": 12
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 57.5,
+    "hadir_per_formasi": 52.25
+   },
+   "scores": {
+    "skd_total": {
+     "n": 209,
+     "missing": 0,
+     "mean": 362.225,
+     "median": 357,
+     "min": 240,
+     "max": 455
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 12,
+     "value": 423
+    }
+   }
+  },
+  {
+   "id": "H1-b42",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291249",
+   "jabatan": "PENGAWAS PENDATAAN STATISTIK",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 42,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 38,
+    "peserta_skd": 586,
+    "hadir": 542,
+    "tidak_hadir": 44,
+    "skor_2023_dipakai": 6,
+    "skor_2024": 580,
+    "lolos_pg": 452,
+    "peserta_skb": 114
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 15.42,
+    "hadir_per_formasi": 14.26
+   },
+   "scores": {
+    "skd_total": {
+     "n": 542,
+     "missing": 0,
+     "mean": 391.815,
+     "median": 396.0,
+     "min": 257,
+     "max": 480
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 114,
+     "value": 421
+    }
+   }
+  },
+  {
+   "id": "H1-b43",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291249",
+   "jabatan": "PENGAWAS PENDATAAN STATISTIK",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 43,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 3,
+    "hadir": 3,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 3,
+    "lolos_pg": 3,
+    "peserta_skb": 3
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 1.5,
+    "hadir_per_formasi": 1.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 357.667,
+     "median": 366,
+     "min": 336,
+     "max": 371
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 3,
+     "value": 336
+    }
+   }
+  },
+  {
+   "id": "H1-b44",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291249",
+   "jabatan": "PENGAWAS PENDATAAN STATISTIK",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "LULUSAN TERBAIK",
+   "block": 44,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 27,
+    "hadir": 24,
+    "tidak_hadir": 3,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 26,
+    "lolos_pg": 24,
+    "peserta_skb": 6
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 13.5,
+    "hadir_per_formasi": 12.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 24,
+     "missing": 0,
+     "mean": 399.583,
+     "median": 397.5,
+     "min": 330,
+     "max": 461
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 6,
+     "value": 431
+    }
+   }
+  },
+  {
+   "id": "H1-b45",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291249",
+   "jabatan": "PENGAWAS PENDATAAN STATISTIK",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 45,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 3,
+    "peserta_skd": 34,
+    "hadir": 32,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 34,
+    "lolos_pg": 25,
+    "peserta_skb": 9
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 11.33,
+    "hadir_per_formasi": 10.67
+   },
+   "scores": {
+    "skd_total": {
+     "n": 32,
+     "missing": 0,
+     "mean": 377.344,
+     "median": 381.0,
+     "min": 273,
+     "max": 431
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 9,
+     "value": 402
+    }
+   }
+  },
+  {
+   "id": "H1-b46",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291249",
+   "jabatan": "PENGAWAS PENDATAAN STATISTIK",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 46,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 0,
+    "hadir": 0,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 0,
+    "lolos_pg": 0,
+    "peserta_skb": 0
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 0.0,
+    "hadir_per_formasi": 0.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 0,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 0,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b47",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291285",
+   "jabatan": "PENYUSUN MATERI HUKUM DAN PERUNDANG-UNDANGAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 47,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 204,
+    "peserta_skd": 2490,
+    "hadir": 2301,
+    "tidak_hadir": 189,
+    "skor_2023_dipakai": 78,
+    "skor_2024": 2412,
+    "lolos_pg": 1302,
+    "peserta_skb": 613
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 12.21,
+    "hadir_per_formasi": 11.28
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2301,
+     "missing": 0,
+     "mean": 353.671,
+     "median": 356,
+     "min": 187,
+     "max": 476
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 613,
+     "value": 386
+    }
+   }
+  },
+  {
+   "id": "H1-b48",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291285",
+   "jabatan": "PENYUSUN MATERI HUKUM DAN PERUNDANG-UNDANGAN",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 48,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 7,
+    "peserta_skd": 67,
+    "hadir": 61,
+    "tidak_hadir": 6,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 66,
+    "lolos_pg": 36,
+    "peserta_skb": 21
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 9.57,
+    "hadir_per_formasi": 8.71
+   },
+   "scores": {
+    "skd_total": {
+     "n": 61,
+     "missing": 0,
+     "mean": 352.639,
+     "median": 356,
+     "min": 259,
+     "max": 455
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 21,
+     "value": 368
+    }
+   }
+  },
+  {
+   "id": "H1-b49",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291285",
+   "jabatan": "PENYUSUN MATERI HUKUM DAN PERUNDANG-UNDANGAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 49,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 15,
+    "peserta_skd": 156,
+    "hadir": 146,
+    "tidak_hadir": 10,
+    "skor_2023_dipakai": 4,
+    "skor_2024": 152,
+    "lolos_pg": 79,
+    "peserta_skb": 45
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 10.4,
+    "hadir_per_formasi": 9.73
+   },
+   "scores": {
+    "skd_total": {
+     "n": 146,
+     "missing": 0,
+     "mean": 347.096,
+     "median": 347.5,
+     "min": 237,
+     "max": 454
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 45,
+     "value": 371
+    }
+   }
+  },
+  {
+   "id": "H1-b50",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 50,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 18,
+    "peserta_skd": 513,
+    "hadir": 426,
+    "tidak_hadir": 87,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 512,
+    "lolos_pg": 250,
+    "peserta_skb": 54
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 28.5,
+    "hadir_per_formasi": 23.67
+   },
+   "scores": {
+    "skd_total": {
+     "n": 426,
+     "missing": 0,
+     "mean": 355.479,
+     "median": 359.0,
+     "min": 190,
+     "max": 471
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 54,
+     "value": 415
+    }
+   }
+  },
+  {
+   "id": "H1-b51",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 51,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 5,
+    "peserta_skd": 10,
+    "hadir": 9,
+    "tidak_hadir": 1,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 10,
+    "lolos_pg": 7,
+    "peserta_skb": 7
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 2.0,
+    "hadir_per_formasi": 1.8
+   },
+   "scores": {
+    "skd_total": {
+     "n": 9,
+     "missing": 0,
+     "mean": 337.667,
+     "median": 350,
+     "min": 271,
+     "max": 409
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 7,
+     "value": 307
+    }
+   }
+  },
+  {
+   "id": "H1-b52",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 52,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 88,
+    "peserta_skd": 1176,
+    "hadir": 1058,
+    "tidak_hadir": 118,
+    "skor_2023_dipakai": 13,
+    "skor_2024": 1163,
+    "lolos_pg": 565,
+    "peserta_skb": 264
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 13.36,
+    "hadir_per_formasi": 12.02
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1058,
+     "missing": 0,
+     "mean": 350.935,
+     "median": 352.5,
+     "min": 212,
+     "max": 463
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 264,
+     "value": 383
+    }
+   }
+  },
+  {
+   "id": "H1-b53",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "UMUM",
+   "block": 53,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 19,
+    "peserta_skd": 793,
+    "hadir": 698,
+    "tidak_hadir": 95,
+    "skor_2023_dipakai": 7,
+    "skor_2024": 786,
+    "lolos_pg": 433,
+    "peserta_skb": 57
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 41.74,
+    "hadir_per_formasi": 36.74
+   },
+   "scores": {
+    "skd_total": {
+     "n": 698,
+     "missing": 0,
+     "mean": 360.638,
+     "median": 364.0,
+     "min": 222,
+     "max": 465
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 57,
+     "value": 425
+    }
+   }
+  },
+  {
+   "id": "H1-b54",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 54,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 2,
+    "hadir": 2,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 2,
+    "lolos_pg": 2,
+    "peserta_skb": 2
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 1.0,
+    "hadir_per_formasi": 1.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b55",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050612",
+   "lokasi_label": "Direktorat Jenderal Pajak (DJP)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 55,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 4,
+    "peserta_skd": 9,
+    "hadir": 9,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 9,
+    "lolos_pg": 7,
+    "peserta_skb": 7
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 2.25,
+    "hadir_per_formasi": 2.25
+   },
+   "scores": {
+    "skd_total": {
+     "n": 9,
+     "missing": 0,
+     "mean": 311.0,
+     "median": 306,
+     "min": 254,
+     "max": 360
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 7,
+     "value": 290
+    }
+   }
+  },
+  {
+   "id": "H1-b56",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 56,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 6,
+    "peserta_skd": 92,
+    "hadir": 79,
+    "tidak_hadir": 13,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 92,
+    "lolos_pg": 32,
+    "peserta_skb": 18
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 15.33,
+    "hadir_per_formasi": 13.17
+   },
+   "scores": {
+    "skd_total": {
+     "n": 79,
+     "missing": 0,
+     "mean": 341.873,
+     "median": 339,
+     "min": 210,
+     "max": 456
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 18,
+     "value": 382
+    }
+   }
+  },
+  {
+   "id": "H1-b57",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 57,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 2,
+    "hadir": 2,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 2,
+    "lolos_pg": 1,
+    "peserta_skb": 1
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 2.0,
+    "hadir_per_formasi": 2.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H1-b58",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291366",
+   "jabatan": "OPERATOR LAYANAN KESEHATAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 58,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 10,
+    "peserta_skd": 102,
+    "hadir": 92,
+    "tidak_hadir": 10,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 102,
+    "lolos_pg": 31,
+    "peserta_skb": 30
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 10.2,
+    "hadir_per_formasi": 9.2
+   },
+   "scores": {
+    "skd_total": {
+     "n": 92,
+     "missing": 0,
+     "mean": 327.413,
+     "median": 324.0,
+     "min": 234,
+     "max": 430
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 30,
+     "value": 335
+    }
+   }
+  },
+  {
+   "id": "H1-b59",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291391",
+   "jabatan": "KONSELOR SDM",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "UMUM",
+   "block": 59,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 18,
+    "peserta_skd": 1241,
+    "hadir": 1127,
+    "tidak_hadir": 114,
+    "skor_2023_dipakai": 5,
+    "skor_2024": 1236,
+    "lolos_pg": 713,
+    "peserta_skb": 54
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 68.94,
+    "hadir_per_formasi": 62.61
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1127,
+     "missing": 0,
+     "mean": 361.428,
+     "median": 363,
+     "min": 213,
+     "max": 468
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 54,
+     "value": 430
+    }
+   }
+  },
+  {
+   "id": "H1-b60",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291391",
+   "jabatan": "KONSELOR SDM",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": 60,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 4,
+    "hadir": 4,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 4,
+    "lolos_pg": 3,
+    "peserta_skb": 3
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 4.0,
+    "hadir_per_formasi": 4.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 4,
+     "missing": 0,
+     "mean": 339.75,
+     "median": 333.5,
+     "min": 279,
+     "max": 413
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 3,
+     "value": 326
+    }
+   }
+  },
+  {
+   "id": "H1-b61",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291391",
+   "jabatan": "KONSELOR SDM",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "LULUSAN TERBAIK",
+   "block": 61,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 1,
+    "peserta_skd": 17,
+    "hadir": 17,
+    "tidak_hadir": 0,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 17,
+    "lolos_pg": 16,
+    "peserta_skb": 3
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 17.0,
+    "hadir_per_formasi": 17.0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 17,
+     "missing": 0,
+     "mean": 384.294,
+     "median": 379,
+     "min": 327,
+     "max": 454
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 3,
+     "value": 410
+    }
+   }
+  },
+  {
+   "id": "H1-b62",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291391",
+   "jabatan": "KONSELOR SDM",
+   "lokasi_kode": "30050609",
+   "lokasi_label": "Kementerian Keuangan (KEMENKEU)",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": 62,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 2,
+    "peserta_skd": 40,
+    "hadir": 39,
+    "tidak_hadir": 1,
+    "skor_2023_dipakai": 0,
+    "skor_2024": 40,
+    "lolos_pg": 19,
+    "peserta_skb": 6
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 20.0,
+    "hadir_per_formasi": 19.5
+   },
+   "scores": {
+    "skd_total": {
+     "n": 39,
+     "missing": 0,
+     "mean": 350.795,
+     "median": 353,
+     "min": 285,
+     "max": 430
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 6,
+     "value": 398
+    }
+   }
+  },
+  {
+   "id": "H1-b63",
+   "source": "H1",
+   "instansi": "Kementerian Keuangan",
+   "jabatan_kode": "JP4291395",
+   "jabatan": "PENGELOLA LAYANAN KESEHATAN",
+   "lokasi_kode": "30050608",
+   "lokasi_label": "Direktorat Jenderal Bea dan Cukai (DJBC)",
+   "jenis_formasi": "UMUM",
+   "block": 63,
+   "stage": "SKD",
+   "list_type": "primary",
+   "counts": {
+    "formasi": 5,
+    "peserta_skd": 18,
+    "hadir": 16,
+    "tidak_hadir": 2,
+    "skor_2023_dipakai": 1,
+    "skor_2024": 17,
+    "lolos_pg": 9,
+    "peserta_skb": 9
+   },
+   "ratios": {
+    "peserta_skd_per_formasi": 3.6,
+    "hadir_per_formasi": 3.2
+   },
+   "scores": {
+    "skd_total": {
+     "n": 16,
+     "missing": 0,
+     "mean": 358.5,
+     "median": 360.5,
+     "min": 303,
+     "max": 431
+    }
+   },
+   "selected_min": {
+    "skd_total_lowest_pl": {
+     "n": 9,
+     "value": 357
+    }
+   }
+  },
+  {
+   "id": "H2-JP4291350-40076249-LULUSAN TERBAIK",
+   "source": "H2",
+   "instansi": "Mahkamah Agung RI",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "40076249",
+   "lokasi_label": "MAHKAMAH AGUNG RI",
+   "jenis_formasi": "LULUSAN TERBAIK",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 26,
+    "tidak_hadir_skb": 4
+   },
+   "scores": {
+    "skd_total": {
+     "n": 22,
+     "missing": 0,
+     "mean": 399.091,
+     "median": 410.0,
+     "min": 332,
+     "max": 475
+    },
+    "skb_nilai": {
+     "n": 22,
+     "missing": 0,
+     "mean": 81.006,
+     "median": 81.06,
+     "min": 72.88,
+     "max": 86.8,
+     "estimated": true
+    },
+    "nilai_akhir": {
+     "n": 22,
+     "missing": 0,
+     "mean": 77.628,
+     "median": 78.147,
+     "min": 70.039,
+     "max": 84.218
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 9,
+     "value": 79.124
+    }
+   }
+  },
+  {
+   "id": "H2-JP4291350-40076249-PUTRA/PUTRI KALIMANTAN",
+   "source": "H2",
+   "instansi": "Mahkamah Agung RI",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "40076249",
+   "lokasi_label": "MAHKAMAH AGUNG RI",
+   "jenis_formasi": "PUTRA/PUTRI KALIMANTAN",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 2,
+    "tidak_hadir_skb": 1
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": true
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H2-JP4291350-40076249-PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "source": "H2",
+   "instansi": "Mahkamah Agung RI",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "40076249",
+   "lokasi_label": "MAHKAMAH AGUNG RI",
+   "jenis_formasi": "PUTRA/PUTRI PAPUA DAN PAPUA BARAT",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": true
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H2-JP4291350-40076249-UMUM",
+   "source": "H2",
+   "instansi": "Mahkamah Agung RI",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "40076249",
+   "lokasi_label": "MAHKAMAH AGUNG RI",
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 216,
+    "tidak_hadir_skb": 26
+   },
+   "scores": {
+    "skd_total": {
+     "n": 190,
+     "missing": 0,
+     "mean": 405.321,
+     "median": 402.5,
+     "min": 377,
+     "max": 463
+    },
+    "skb_nilai": {
+     "n": 190,
+     "missing": 0,
+     "mean": 78.108,
+     "median": 78.44,
+     "min": 60.66,
+     "max": 87.34,
+     "estimated": true
+    },
+    "nilai_akhir": {
+     "n": 190,
+     "missing": 0,
+     "mean": 76.343,
+     "median": 76.599,
+     "min": 63.814,
+     "max": 85.261
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 72,
+     "value": 77.906
+    }
+   }
+  },
+  {
+   "id": "H2-JP4291350-40076252-UMUM",
+   "source": "H2",
+   "instansi": "Mahkamah Agung RI",
+   "jabatan_kode": "JP4291350",
+   "jabatan": "PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI",
+   "lokasi_kode": "40076252",
+   "lokasi_label": "MAHKAMAH AGUNG RI - PKSDTI",
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 2,
+    "tidak_hadir_skb": 1
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": true
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0006204-57000077-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0006204",
+   "jabatan": "PENGAWAS PERIKANAN AHLI PERTAMA",
+   "lokasi_kode": "57000077",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 418.333,
+     "median": 420.0,
+     "min": 390.0,
+     "max": 446.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 66.0,
+     "median": 68.0,
+     "min": 52.0,
+     "max": 77.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 70.024,
+     "median": 70.109,
+     "min": 60.582,
+     "max": 78.636
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0007103-57000148-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0007103",
+   "jabatan": "EPIDEMIOLOG KESEHATAN AHLI PERTAMA",
+   "lokasi_kode": "57000148",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 408.333,
+     "median": 408.0,
+     "min": 402.0,
+     "max": 415.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 47.667,
+     "median": 50.0,
+     "min": 42.0,
+     "max": 51.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 58.297,
+     "median": 59.836,
+     "min": 54.873,
+     "max": 60.182
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0008703-57000169-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0008703",
+   "jabatan": "PENGAWAS BENIH TANAMAN AHLI PERTAMA",
+   "lokasi_kode": "57000169",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 425.333,
+     "median": 430.0,
+     "min": 405.0,
+     "max": 441.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 55.667,
+     "median": 58.0,
+     "min": 47.0,
+     "max": 62.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 64.333,
+     "median": 66.073,
+     "min": 57.654,
+     "max": 69.273
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0008904-57000115-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0008904",
+   "jabatan": "PERENCANA AHLI PERTAMA",
+   "lokasi_kode": "57000115",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 401.0,
+     "median": 399.0,
+     "min": 394.0,
+     "max": 410.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 48.667,
+     "median": 46.0,
+     "min": 46.0,
+     "max": 54.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 58.363,
+     "median": 57.418,
+     "min": 56.618,
+     "max": 61.054
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0008904-57000143-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0008904",
+   "jabatan": "PERENCANA AHLI PERTAMA",
+   "lokasi_kode": "57000143",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 373.667,
+     "median": 375.0,
+     "min": 350.0,
+     "max": 396.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 47.333,
+     "median": 47.0,
+     "min": 44.0,
+     "max": 51.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 55.576,
+     "median": 55.473,
+     "min": 55.2,
+     "max": 56.054
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0009303-57000068-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0009303",
+   "jabatan": "SURVEYOR PEMETAAN AHLI PERTAMA",
+   "lokasi_kode": "57000068",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 360.0,
+     "median": 360.0,
+     "min": 349.0,
+     "max": 371.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 29.0,
+     "median": 31.0,
+     "min": 17.0,
+     "max": 39.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 43.582,
+     "median": 43.982,
+     "min": 36.382,
+     "max": 50.382
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0010403-57000248-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0010403",
+   "jabatan": "PENGENDALI EKOSISTEM HUTAN AHLI PERTAMA",
+   "lokasi_kode": "57000248",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 423.667,
+     "median": 414.0,
+     "min": 398.0,
+     "max": 459.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 57.0,
+     "median": 63.0,
+     "min": 41.0,
+     "max": 67.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 65.012,
+     "median": 67.909,
+     "min": 57.982,
+     "max": 69.146
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0010403-57000250-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0010403",
+   "jabatan": "PENGENDALI EKOSISTEM HUTAN AHLI PERTAMA",
+   "lokasi_kode": "57000250",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 386.333,
+     "median": 383.0,
+     "min": 374.0,
+     "max": 402.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 59.667,
+     "median": 56.0,
+     "min": 50.0,
+     "max": 73.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 63.897,
+     "median": 61.454,
+     "min": 59.236,
+     "max": 71.0
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0010504-57000069-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0010504",
+   "jabatan": "PRANATA KOMPUTER AHLI PERTAMA",
+   "lokasi_kode": "57000069",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 384.667,
+     "median": 387.0,
+     "min": 374.0,
+     "max": 393.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 53.333,
+     "median": 54.0,
+     "min": 52.0,
+     "max": 54.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 59.976,
+     "median": 60.546,
+     "min": 58.4,
+     "max": 60.982
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0010504-57000143-PENYANDANG DISABILITAS",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0010504",
+   "jabatan": "PRANATA KOMPUTER AHLI PERTAMA",
+   "lokasi_kode": "57000143",
+   "lokasi_label": null,
+   "jenis_formasi": "PENYANDANG DISABILITAS",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0010904-57000109-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0010904",
+   "jabatan": "WIDYAISWARA AHLI PERTAMA",
+   "lokasi_kode": "57000109",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 397.5,
+     "median": 395.5,
+     "min": 381.0,
+     "max": 421.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 49.333,
+     "median": 51.0,
+     "min": 37.0,
+     "max": 64.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 58.509,
+     "median": 59.582,
+     "min": 49.909,
+     "max": 66.618
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0012005-57000251-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0012005",
+   "jabatan": "POLISI KEHUTANAN AHLI PERTAMA",
+   "lokasi_kode": "57000251",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 1
+   },
+   "scores": {
+    "skd_total": {
+     "n": 5,
+     "missing": 0,
+     "mean": 400.6,
+     "median": 404.0,
+     "min": 387.0,
+     "max": 416.0
+    },
+    "skb_nilai": {
+     "n": 5,
+     "missing": 0,
+     "mean": 57.2,
+     "median": 56.0,
+     "min": 47.0,
+     "max": 70.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 5,
+     "missing": 0,
+     "mean": 63.454,
+     "median": 63.854,
+     "min": 56.346,
+     "max": 70.436
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0012503-57000198-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0012503",
+   "jabatan": "PENYULUH PERINDUSTRIAN DAN PERDAGANGAN AHLI PERTAMA",
+   "lokasi_kode": "57000198",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 443.333,
+     "median": 427.0,
+     "min": 422.0,
+     "max": 481.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 55.333,
+     "median": 56.0,
+     "min": 51.0,
+     "max": 59.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 65.442,
+     "median": 64.291,
+     "min": 61.654,
+     "max": 70.382
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0012515-57000199-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0012515",
+   "jabatan": "PENGAWAS PERDAGANGAN AHLI PERTAMA",
+   "lokasi_kode": "57000199",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 396.667,
+     "median": 399.0,
+     "min": 379.0,
+     "max": 412.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 48.0,
+     "median": 54.0,
+     "min": 34.0,
+     "max": 56.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 57.649,
+     "median": 62.364,
+     "min": 47.964,
+     "max": 62.618
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0013703-57000093-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0013703",
+   "jabatan": "INSTRUKTUR AHLI PERTAMA",
+   "lokasi_kode": "57000093",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 410.667,
+     "median": 401.0,
+     "min": 399.0,
+     "max": 432.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 59.0,
+     "median": 60.0,
+     "min": 55.0,
+     "max": 62.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 65.267,
+     "median": 65.018,
+     "min": 64.418,
+     "max": 66.364
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0014004-57000115-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0014004",
+   "jabatan": "PEREKAYASA AHLI PERTAMA",
+   "lokasi_kode": "57000115",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0014903-57000196-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0014903",
+   "jabatan": "STATISTISI AHLI PERTAMA",
+   "lokasi_kode": "57000196",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 1
+   },
+   "scores": {
+    "skd_total": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 2,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0015903-57000188-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0015903",
+   "jabatan": "PRANATA HUBUNGAN MASYARAKAT AHLI PERTAMA",
+   "lokasi_kode": "57000188",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 400.333,
+     "median": 402.0,
+     "min": 393.0,
+     "max": 406.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 64.333,
+     "median": 65.0,
+     "min": 62.0,
+     "max": 66.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 67.715,
+     "median": 68.236,
+     "min": 65.782,
+     "max": 69.127
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0016103-57000197-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0016103",
+   "jabatan": "SANDIMAN AHLI PERTAMA",
+   "lokasi_kode": "57000197",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0016803-57000220-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0016803",
+   "jabatan": "PEKERJA SOSIAL AHLI PERTAMA",
+   "lokasi_kode": "57000220",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 423.333,
+     "median": 423.0,
+     "min": 415.0,
+     "max": 432.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 68.0,
+     "median": 70.0,
+     "min": 58.0,
+     "max": 76.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 71.588,
+     "median": 72.764,
+     "min": 64.982,
+     "max": 77.018
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0017603-57000220-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0017603",
+   "jabatan": "PENGGERAK SWADAYA MASYARAKAT AHLI PERTAMA",
+   "lokasi_kode": "57000220",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 404.667,
+     "median": 394.5,
+     "min": 385.0,
+     "max": 433.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 54.167,
+     "median": 53.0,
+     "min": 50.0,
+     "max": 62.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 61.931,
+     "median": 60.882,
+     "min": 58.964,
+     "max": 68.546
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0019701-57000282-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0019701",
+   "jabatan": "PRANATA LABORATORIUM PENDIDIKAN TERAMPIL",
+   "lokasi_kode": "57000282",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0042203-57000227-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0042203",
+   "jabatan": "PENGAWAS LINGKUNGAN HIDUP AHLI PERTAMA",
+   "lokasi_kode": "57000227",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 450.0,
+     "median": 451.0,
+     "min": 447.0,
+     "max": 452.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 67.333,
+     "median": 69.0,
+     "min": 64.0,
+     "max": 69.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 73.127,
+     "median": 74.2,
+     "min": 70.909,
+     "max": 74.273
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0048008-57000094-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0048008",
+   "jabatan": "ASISTEN PERISALAH LEGISLATIF TERAMPIL",
+   "lokasi_kode": "57000094",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 1,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    },
+    "skb_nilai": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3",
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 1,
+     "missing": 0,
+     "suppressed": "n<3"
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0071404-57000258-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0071404",
+   "jabatan": "ANALIS KETAHANAN PANGAN AHLI PERTAMA",
+   "lokasi_kode": "57000258",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 432.667,
+     "median": 428.5,
+     "min": 419.0,
+     "max": 449.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 70.333,
+     "median": 70.0,
+     "min": 61.0,
+     "max": 78.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 73.667,
+     "median": 73.055,
+     "min": 67.073,
+     "max": 79.454
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087005-57000068-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087005",
+   "jabatan": "PENGELOLA EKOSISTEM LAUT DAN PESISIR AHLI PERTAMA",
+   "lokasi_kode": "57000068",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 431.5,
+     "median": 430.0,
+     "min": 414.0,
+     "max": 448.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 61.333,
+     "median": 61.5,
+     "min": 52.0,
+     "max": 70.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 68.182,
+     "median": 67.918,
+     "min": 62.509,
+     "max": 74.146
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087124-57000269-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087124",
+   "jabatan": "PENGAWAS KOPERASI AHLI PERTAMA",
+   "lokasi_kode": "57000269",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 398.0,
+     "median": 394.0,
+     "min": 391.0,
+     "max": 409.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 53.0,
+     "median": 52.0,
+     "min": 43.0,
+     "max": 64.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 60.745,
+     "median": 59.854,
+     "min": 55.546,
+     "max": 66.836
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087213-57000257-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087213",
+   "jabatan": "ANALIS PRASARANA DAN SARANA PERTANIAN AHLI PERTAMA",
+   "lokasi_kode": "57000257",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 397.667,
+     "median": 400.0,
+     "min": 378.0,
+     "max": 415.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 53.0,
+     "median": 53.0,
+     "min": 52.0,
+     "max": 54.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 60.721,
+     "median": 60.891,
+     "min": 58.691,
+     "max": 62.582
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087303-57000270-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087303",
+   "jabatan": "PENGEMBANG KEWIRAUSAHAAN AHLI PERTAMA",
+   "lokasi_kode": "57000270",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 6,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 6,
+     "missing": 0,
+     "mean": 415.833,
+     "median": 415.5,
+     "min": 410.0,
+     "max": 423.0
+    },
+    "skb_nilai": {
+     "n": 6,
+     "missing": 0,
+     "mean": 80.667,
+     "median": 83.0,
+     "min": 71.0,
+     "max": 85.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 6,
+     "missing": 0,
+     "mean": 78.642,
+     "median": 80.164,
+     "min": 72.418,
+     "max": 81.254
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 2,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087324-57000098-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087324",
+   "jabatan": "ASESOR SUMBER DAYA MANUSIA APARATUR AHLI PERTAMA",
+   "lokasi_kode": "57000098",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 394.333,
+     "median": 396.0,
+     "min": 381.0,
+     "max": 406.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 79.0,
+     "median": 78.0,
+     "min": 76.0,
+     "max": 83.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 76.079,
+     "median": 75.6,
+     "min": 73.309,
+     "max": 79.327
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  },
+  {
+   "id": "H3-JF0087324-57000113-UMUM",
+   "source": "H3",
+   "instansi": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+   "jabatan_kode": "JF0087324",
+   "jabatan": "ASESOR SUMBER DAYA MANUSIA APARATUR AHLI PERTAMA",
+   "lokasi_kode": "57000113",
+   "lokasi_label": null,
+   "jenis_formasi": "UMUM",
+   "block": null,
+   "stage": "INTEGRASI_PRA_SANGGAH",
+   "list_type": "primary",
+   "counts": {
+    "baris_skb": 3,
+    "tidak_hadir_skb": 0
+   },
+   "scores": {
+    "skd_total": {
+     "n": 3,
+     "missing": 0,
+     "mean": 407.333,
+     "median": 404.0,
+     "min": 400.0,
+     "max": 418.0
+    },
+    "skb_nilai": {
+     "n": 3,
+     "missing": 0,
+     "mean": 52.333,
+     "median": 52.0,
+     "min": 50.0,
+     "max": 55.0,
+     "estimated": false
+    },
+    "nilai_akhir": {
+     "n": 3,
+     "missing": 0,
+     "mean": 61.024,
+     "median": 60.582,
+     "min": 59.091,
+     "max": 63.4
+    }
+   },
+   "selected_min": {
+    "nilai_akhir_lowest_pl": {
+     "n": 1,
+     "suppressed": "n<3"
+    }
+   }
+  }
+ ]
+}
