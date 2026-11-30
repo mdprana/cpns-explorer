@@ -194,7 +194,9 @@ export function SearchClient() {
       : shown < totalExact
         ? `Menampilkan ${number(shown)} dari ${countText}`
         : countText
-    : 'Memuat data portal.';
+    : state.status === 'error'
+      ? 'Data tidak dapat dimuat.'
+      : 'Memuat data portal.';
 
   const hasFilter = text.trim() !== '' || chipLevel !== null || Object.values(filters).some((v) => v !== '');
   const activeFilterCount =
@@ -426,7 +428,7 @@ export function SearchClient() {
                   {v.instansi} · {v.jenis} · {number(v.jumlah)} kursi · usia {v.usiaMin} sampai {v.usiaMax} tahun
                 </p>
                 <p className="result-meta">
-                  Lokasi: {v.lokasi.length > 3 ? `${v.lokasi.slice(0, 3).join(', ')}, dan ${v.lokasi.length - 3} lain` : v.lokasi.join(', ')}
+                  Lokasi: {v.lokasi.length > 3 ? `${v.lokasi.slice(0, 3).join(', ')}, dan ${v.lokasi.length - 3} lainnya` : v.lokasi.join(', ')}
                 </p>
                 {exact.length > 0 ? (
                   <p className="result-meta">

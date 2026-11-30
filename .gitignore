@@ -21,3 +21,16 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent/internal
+.agent-briefs/
+.work/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# test artifacts
+/test-results/

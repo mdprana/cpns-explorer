@@ -224,7 +224,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
       {v.syarat.length === 0 ? (
         <p className="hint">Tidak disebut portal.</p>
       ) : (
-        <ol className="plain">
+        <ol className="requirements">
           {v.syarat.map((s, i) => (
             <li key={`${s.text}-${i}`}>
               {s.text}
