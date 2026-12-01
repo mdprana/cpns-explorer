@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseUrlState, serializeUrlState, isEmptyState, EMPTY, PAGE_SIZE } from '../lib/urlstate.ts';
+import {
+  parseUrlState, serializeUrlState, isEmptyState, activeFilterCount, EMPTY, PAGE_SIZE, PAGE_SIZES, SORT_LABEL,
+} from '../lib/urlstate.ts';
 
 const known = {
   instansi: new Set(['Kementerian Keuangan', 'Mahkamah Agung RI']),
@@ -72,4 +74,35 @@ test('empty state detection', () => {
 
 test('page size is 50', () => {
   assert.equal(PAGE_SIZE, 50);
+});
+
+test('sort defaults to kursi and only known sorts are accepted', () => {
+  assert.equal(parseUrlState(new URLSearchParams(''), known).sort, 'kursi');
+  assert.equal(parseUrlState(new URLSearchParams('sort=jabatan'), known).sort, 'jabatan');
+  assert.equal(parseUrlState(new URLSearchParams('sort=bogus'), known).sort, 'kursi');
+  assert.equal(SORT_LABEL.kursi, 'Kursi terbanyak');
+  assert.equal(SORT_LABEL.jabatan, 'Jabatan A-Z');
+});
+
+test('page size only accepts the offered sizes', () => {
+  assert.equal(parseUrlState(new URLSearchParams(''), known).size, 50);
+  for (const n of PAGE_SIZES) {
+    assert.equal(parseUrlState(new URLSearchParams(`size=${n}`), known).size, n);
+  }
+  assert.equal(parseUrlState(new URLSearchParams('size=7'), known).size, 50);
+  assert.equal(parseUrlState(new URLSearchParams('size=abc'), known).size, 50);
+});
+
+test('sort and size round trip and are omitted when default', () => {
+  assert.equal(serializeUrlState({ ...EMPTY, sort: 'jabatan', size: 10 }), 'sort=jabatan&size=10');
+  assert.equal(serializeUrlState({ ...EMPTY, sort: 'kursi', size: 50 }), '');
+  const s = parseUrlState(new URLSearchParams('sort=jabatan&size=100&page=4'), known);
+  assert.deepEqual(parseUrlState(new URLSearchParams(serializeUrlState(s)), known), s);
+});
+
+test('active filter count ignores free-text query, paging, and sorting', () => {
+  assert.equal(activeFilterCount(EMPTY), 0);
+  assert.equal(activeFilterCount({ ...EMPTY, q: 'X' }), 0);
+  assert.equal(activeFilterCount({ ...EMPTY, q: 'X', level: 'S-1', instansi: 'A', status: 'ketat' }), 3);
+  assert.equal(activeFilterCount({ ...EMPTY, page: 5, sort: 'jabatan', size: 10 }), 0);
 });

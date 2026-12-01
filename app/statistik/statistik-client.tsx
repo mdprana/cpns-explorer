@@ -19,7 +19,6 @@ export function StatistikClient() {
   if (state.status === 'error') {
     return (
       <>
-        <h1 className="visually-hidden">Statistik formasi CPNS 2026</h1>
         <ErrorBox kind={state.error?.kind ?? 'decode'} onRetry={retry} />
       </>
     );
@@ -28,7 +27,6 @@ export function StatistikClient() {
   return (
     <>
       <div className="page-head page-head-full">
-        <h1>Statistik formasi CPNS 2026</h1>
         <p className="lede">
           Semua angka di halaman ini dihitung dari data portal SSCASN yang tampil di situs ini
           {meta ? `, diambil ${wita(meta.acquired_at)}` : ''}. Bukan angka resmi seluruh instansi: hanya

@@ -14,16 +14,48 @@ export function number(n: number | null | undefined): string {
   return sign + wordFormat(Number(whole)) + (fraction ? `,${fraction}` : '');
 }
 
+function warnIcon(): ReactNode {
+  return createElement(
+    'svg',
+    {
+      className: 'banner-icon',
+      width: 16,
+      height: 16,
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      strokeWidth: 2,
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
+      'aria-hidden': 'true',
+      focusable: 'false',
+    },
+    createElement('path', { d: 'M12 3 2.5 20h19z', fill: 'currentColor', fillOpacity: 0.14 }),
+    createElement('path', { d: 'M12 9v5M12 17.5h.01' }),
+  );
+}
+
+const BANNER_EMPH = /(\d{1,2} [A-Za-z]+ \d{4}, \d{2}:\d{2} WITA|Server SSCASN BKN sedang tidak merespons)/;
+const BANNER_DATE = /^\d{1,2} [A-Za-z]+ \d{4}, \d{2}:\d{2} WITA$/;
+
 export function BannerView({ banner }: { banner: Banner | null }): ReactNode {
   if (!banner) return null;
-  // The acquisition time carries the trust signal, so it is emphasised instead of sitting in body copy.
-  const parts = banner.text.split(/(\d{1,2} [A-Za-z]+ \d{4}, \d{2}:\d{2} WITA)/);
+  const parts = banner.text.split(BANNER_EMPH);
+  const textNode = createElement(
+    'span',
+    null,
+    parts.map((part, i) => {
+      if (i % 2 !== 1) return part;
+      return BANNER_DATE.test(part)
+        ? createElement('strong', { key: i, className: 'banner-date' }, part)
+        : createElement('strong', { key: i }, part);
+    }),
+  );
   return createElement(
     'p',
     { className: `banner ${banner.kind}`, role: 'status' },
-    parts.map((part, i) =>
-      i % 2 === 1 ? createElement('strong', { key: i, className: 'banner-date' }, part) : part,
-    ),
+    banner.kind !== 'fresh' ? warnIcon() : null,
+    textNode,
   );
 }
 

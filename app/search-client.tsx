@@ -6,19 +6,25 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useFeed } from './feed-provider.tsx';
 import { BannerView, ErrorBox, number } from './components.ts';
 import { Icon } from './icons.tsx';
-import { CountdownCard, SkeletonRows, StatCard, StatusBadge, jenjangLabels, lokasiText } from './ui.tsx';
+import { CountdownCard, jenjangLevels, gajiChip, initials } from './ui.tsx';
 import { levelGroup, levelOf, normalizeKey, sameLevel } from '../lib/text.ts';
 import { distinctTokens, filterRows, type Filters, type Hit } from '../lib/match.ts';
-import { EMPTY, parseUrlState, serializeUrlState, type UrlState } from '../lib/urlstate.ts';
+import {
+  EMPTY, PAGE_SIZES, SORT_LABEL, SORTS, activeFilterCount, parseUrlState, serializeUrlState, type UrlState,
+} from '../lib/urlstate.ts';
 import { aggregate } from '../lib/aggregate.ts';
 import { STATUSES, STATUS_LABEL, STATUS_RULE, statusCounts, statusMap, type Status } from '../lib/status.ts';
 import { titleCaps } from '../lib/format.ts';
-
-const BATCH = 25;
-const MIN_TAB = 50;
+import { wita } from '../lib/banner.ts';
+import { pageWindow, type PageWindow } from '../lib/paging.ts';
 const STATUS_MAP = statusMap();
 const TAB_NOTE = 'Formasi untuk beberapa jenjang dihitung di tiap tab, jadi jumlah semua tab bisa melebihi total.';
 const SEG_OFF = 'Tidak ada formasi dengan status ini di hasil 2024 yang cocok.';
+
+/** "N formasi, M kursi." or "N formasi." when seats equal the form count. */
+function countText(formasi: number, kursi: number): string {
+  return kursi === formasi ? `${number(formasi)} formasi.` : `${number(formasi)} formasi, ${number(kursi)} kursi.`;
+}
 
 type LevelChip = { key: string; label: string; value: string; count: number };
 
@@ -41,10 +47,24 @@ function ErrorState() {
   return <ErrorBox kind={state.error?.kind ?? 'decode'} onRetry={retry} />;
 }
 
+/** One honest line under the page heading: totals come from the feed, never invented. */
+export function CariSubtitle() {
+  const { rows, meta } = useFeed();
+  if (!rows || !meta) return null;
+const agg = aggregate(rows, 0);
+  const jabatan = number(agg.jabatan);
+  const kursi = number(agg.kursi);
+  const instansi = number(agg.instansi);
+  return (
+    <p className="topbar-sub">
+      {jabatan} jabatan · {kursi} kursi 2026 dari {instansi} instansi · data diambil {wita(meta.acquired_at)}
+    </p>
+  );
+}
+
 function RelatedTags({ tags }: { tags: string[] }) {
-  const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? tags : tags.slice(0, 1);
-  const hiddenCount = tags.length - 1;
+  const visible = tags.slice(0, 2);
+  const hiddenCount = tags.length - visible.length;
   return (
     <div className="cell-match">
       <span className="hint">Mirip:</span>
@@ -53,84 +73,178 @@ function RelatedTags({ tags }: { tags: string[] }) {
           {t}
         </span>
       ))}
-      {hiddenCount > 0 ? (
-        <button type="button" className="tag related" aria-expanded={expanded} onClick={() => setExpanded((o) => !o)}>
-          {expanded ? 'Lebih sedikit' : `+${hiddenCount} lainnya`}
-        </button>
-      ) : null}
+      {hiddenCount > 0 ? <span className="hint">+{hiddenCount} lainnya</span> : null}
     </div>
   );
 }
 
-function ResultTable({ hits, related }: { hits: Hit[]; related: boolean }) {
+/** One result card. The whole card is the single link target; nothing nested inside it. */
+function VacancyCard({ hit }: { hit: Hit }) {
+  const v = hit.v;
+  const levels = jenjangLevels(v);
+  const gaji = gajiChip(v);
+  const lokasi = v.lokasi[0] ?? '';
+  const pendidikan = v.pendidikan.length > 0 ? v.pendidikan.join(' / ') : '';
+  const status = STATUS_MAP.get(v.id);
+  const hasRow3 = Boolean(status) || hit.related.length > 0;
   return (
-    <div className="table-scroll-container table-scroll" id={related ? undefined : "hasil"}>
-      <table className="table-min-width">
-        <colgroup>
-          <col className="col-jab" />
-          <col style={{ width: 196 }} />
-          <col style={{ width: 112 }} />
-          <col style={{ width: 76 }} />
-          <col style={{ width: 300 }} />
-          <col style={{ width: 84 }} />
-          <col style={{ width: 120 }} />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col" className="sticky-col">Jabatan</th>
-            <th scope="col">Instansi</th>
-            <th scope="col">Jenjang</th>
-            <th scope="col" className="num-r">Kursi</th>
-            <th scope="col">Lokasi</th>
-            <th scope="col">Usia</th>
-            <th scope="col">Riwayat 2024</th>
-          </tr>
-        </thead>
-        <tbody>
-          {hits.map(({ v, exact, related: rel }) => {
-            const levels = jenjangLabels(v);
-            return (
-              <tr key={v.id}>
-                <td className="sticky-col">
-                  <Link href={`/formasi/${v.id}`} className="cell-title">
-                    {titleCaps(v.jabatan)}
-                  </Link>
-                  <div className="cell-match cell-line">
-                    <span className="cell-sub">{v.jenis}</span>
-                    {!related
-                      ? exact.map((t) => (
-                          <span className="tag" key={t} title={t}>
-                            {t}
-                          </span>
-                        ))
-                      : null}
-                  </div>
-                  {rel.length > 0 ? <RelatedTags tags={rel} /> : null}
-                </td>
-                <td>{v.instansi}</td>
-                <td>
-                  <div className="badges">
-                    {levels.slice(0, 3).map((l) => (
-                      <span className="badge badge-quiet" key={l}>
-                        {l}
-                      </span>
-                    ))}
-                    {levels.length > 3 ? <span className="hint">+{levels.length - 3}</span> : null}
-                  </div>
-                </td>
-                <td className="num num-r">{number(v.jumlah)}</td>
-                <td>{lokasiText(v)}</td>
-                <td className="num nowrap">
-                  {v.usiaMin}–{v.usiaMax}
-                </td>
-                <td>
-                  <StatusBadge id={v.id} />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+    <li>
+      <Link href={`/formasi/${v.id}`} className="vac-card">
+        <div className="vac-row1">
+          <span className="vac-tile" aria-hidden="true">
+            {initials(v.instansi)}
+          </span>
+          <span className="vac-head">
+            <span className="vac-title">{titleCaps(v.jabatan)}</span>
+            <span className="vac-meta">
+              <Icon name="building" size={16} />
+              <span className="vac-meta-text">{v.instansi}</span>
+            </span>
+          </span>
+          <span className="vac-quota">
+            <span className="vac-quota-n">{number(v.jumlah)}</span>
+            <span className="vac-quota-l">kursi 2026</span>
+          </span>
+        </div>
+
+        <div className="vac-chips">
+          {levels.slice(0, 2).map((l) => (
+            <span className="vac-chip" key={l}>
+              {l}
+            </span>
+          ))}
+          {gaji ? <span className="vac-chip">{gaji}</span> : null}
+          <span className="vac-chip">
+            {v.usiaMin}-{v.usiaMax} th
+          </span>
+          {lokasi ? (
+            <span className="vac-chip" title={lokasi}>
+              {lokasi}
+            </span>
+          ) : null}
+        </div>
+
+        {hasRow3 ? (
+          <div className="vac-badges">
+            {status ? (
+              <span
+                className={`vac-badge status-${status.status}`}
+                title={`2024: ${number(status.peserta)} peserta SKD untuk ${number(status.formasi)} kursi`}
+              >
+                {STATUS_LABEL[status.status]}
+              </span>
+            ) : null}
+            {hit.related.length > 0 ? <RelatedTags tags={hit.related} /> : null}
+          </div>
+        ) : null}
+
+        <div className="vac-row4">
+          {pendidikan ? (
+            <p className="vac-edu" title={pendidikan}>
+              {pendidikan}
+            </p>
+          ) : (
+            <p className="vac-edu">Pendidikan tidak disebut portal.</p>
+          )}
+          <span className="vac-more">
+            Lihat detail
+            <Icon name="arrowRight" size={14} />
+          </span>
+        </div>
+      </Link>
+    </li>
+  );
+}
+
+function Pager({
+  page,
+  pages,
+  total,
+  from,
+  to,
+  size,
+  onPage,
+  onSize,
+}: {
+  page: number;
+  pages: number;
+  total: number;
+  from: number;
+  to: number;
+  size: number;
+  onPage: (p: number) => void;
+  onSize: (n: number) => void;
+}) {
+  const win: PageWindow = pageWindow(page, pages);
+  return (
+    <div className="pager">
+      <p className="pager-info" role="status" aria-live="polite">
+        Menampilkan {number(from)}-{number(to)} dari {number(total)} jabatan
+      </p>
+      <div className="pager-size" role="group" aria-label="Jumlah per halaman">
+        <span className="pager-size-label">Per halaman</span>
+        {PAGE_SIZES.map((n) => (
+          <button
+            key={n}
+            type="button"
+            className="pager-chip"
+            aria-pressed={size === n}
+            onClick={() => onSize(n)}
+          >
+            {number(n)}
+          </button>
+        ))}
+      </div>
+      <nav className="pager-nav" aria-label="Navigasi halaman">
+        <button
+          type="button"
+          className="pager-btn"
+          aria-label="Halaman sebelumnya"
+          aria-disabled={page <= 1}
+          disabled={page <= 1}
+          onClick={() => onPage(page - 1)}
+        >
+          <Icon name="chevronLeft" size={16} />
+        </button>
+        {win.start > 1 ? (
+          <>
+            <button type="button" className="pager-btn" aria-label="Halaman 1" onClick={() => onPage(1)}>
+              1
+            </button>
+            {win.start > 2 ? <span className="pager-gap">…</span> : null}
+          </>
+        ) : null}
+        {win.pages.map((p) => (
+          <button
+            key={p}
+            type="button"
+            className="pager-btn"
+            aria-current={p === page ? 'page' : undefined}
+            aria-label={`Halaman ${p}`}
+            onClick={() => onPage(p)}
+          >
+            {number(p)}
+          </button>
+        ))}
+        {win.end < pages ? (
+          <>
+            {win.end < pages - 1 ? <span className="pager-gap">…</span> : null}
+            <button type="button" className="pager-btn" aria-label={`Halaman ${pages}`} onClick={() => onPage(pages)}>
+              {number(pages)}
+            </button>
+          </>
+        ) : null}
+        <button
+          type="button"
+          className="pager-btn"
+          aria-label="Halaman berikutnya"
+          aria-disabled={page >= pages}
+          disabled={page >= pages}
+          onClick={() => onPage(page + 1)}
+        >
+          <Icon name="chevronRight" size={16} />
+        </button>
+      </nav>
     </div>
   );
 }
@@ -143,7 +257,6 @@ export function SearchClient() {
   const [showSuggest, setShowSuggest] = useState(false);
   const [chipLevel, setChipLevel] = useState<string | null>(null);
   const [statusPick, setStatusPick] = useState<Status | null>(null);
-  const [batch, setBatch] = useState<{ filters: unknown; count: number }>({ filters: null, count: BATCH });
   const [filters, setFilters] = useState({ instansi: '', jabatan: '', lokasi: '', jenis: '', age: '' });
 
   const knownInstansi = useMemo(() => {
@@ -156,6 +269,12 @@ export function SearchClient() {
     const s = new Set<string>();
     if (rows) for (const v of rows) s.add(v.jenis);
     return s;
+  }, [rows]);
+
+  const knownLokasi = useMemo(() => {
+    const s = new Set<string>();
+    if (rows) for (const v of rows) for (const l of v.lokasi) s.add(l);
+    return [...s].sort((a, b) => a.localeCompare(b, 'id'));
   }, [rows]);
 
   const url = useUrlState(knownInstansi, knownJenis);
@@ -242,35 +361,43 @@ export function SearchClient() {
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   }, [rows]);
 
-  const minorChips = useMemo(() => levelChips.filter((c) => c.count < MIN_TAB), [levelChips]);
-
-  const batchKey = hit;
-  const visible = batch.filters === batchKey ? batch.count : BATCH;
-
   const totalExact = hit.exact.length;
   const totalSeats = hit.exact.reduce((s, h) => s + h.v.jumlah, 0);
   const instansiCocok = useMemo(() => new Set(hit.exact.map((h) => h.v.instansi)).size, [hit]);
-  const shown = Math.min(visible, totalExact);
-  const pageRows = hit.exact.slice(0, shown);
+
+  const sorted = useMemo(() => {
+    const list = [...hit.exact];
+    if (url.sort === 'jabatan') {
+      list.sort(
+        (a, b) =>
+          titleCaps(a.v.jabatan).localeCompare(titleCaps(b.v.jabatan), 'id') ||
+          b.v.jumlah - a.v.jumlah ||
+          a.v.instansi.localeCompare(b.v.instansi),
+      );
+    }
+    return list;
+  }, [hit.exact, url.sort]);
+
+  const size = url.size;
+  const pages = Math.max(1, Math.ceil(totalExact / size));
+  const page = Math.min(url.page, pages);
+  const from = totalExact === 0 ? 0 : (page - 1) * size + 1;
+  const to = Math.min(page * size, totalExact);
+  const pageRows = sorted.slice((page - 1) * size, page * size);
   const relatedRows = hit.related.slice(0, 20);
 
-  const countText =
-    totalSeats === totalExact
-      ? `${number(totalExact)} formasi.`
-      : `${number(totalExact)} formasi, ${number(totalSeats)} kursi.`;
+  const loaded = rows !== null && totals !== null;
+
   const searchText = rows
     ? totalExact === 0
       ? 'Tidak ada formasi yang cocok.'
-      : shown < totalExact
-        ? `Menampilkan ${number(shown)} dari ${countText}`
-        : countText
+      : `${countText(totalExact, totalSeats)}`
     : state.status === 'error'
       ? 'Data tidak dapat dimuat.'
       : 'Memuat data portal.';
 
-  const hasFilter =
-    text.trim() !== '' || chipLevel !== null || statusPick !== null || Object.values(filters).some((v) => v !== '');
-  const activeFilterCount = Object.values(filters).filter((v) => v !== '').length;
+  const activeFilters = activeFilterCount(url);
+  const hasFilter = activeFilters > 0;
 
   const setFilter = (k: keyof typeof filters, v: string) => {
     setFilters((f) => ({ ...f, [k]: v }));
@@ -297,8 +424,7 @@ export function SearchClient() {
     setStatusPick(null);
     setFilters({ instansi: '', jabatan: '', lokasi: '', jenis: '', age: '' });
     setShowSuggest(false);
-    setBatch({ filters: null, count: BATCH });
-    writeUrl(EMPTY);
+    writeUrl({ ...EMPTY, sort: url.sort, size: url.size });
   };
 
   const onSubmit = (e: React.FormEvent) => {
@@ -307,261 +433,314 @@ export function SearchClient() {
     push({ q: text.trim() });
   };
 
-  const loaded = rows !== null && totals !== null;
-
   return (
     <>
       <Banner />
       {state.status === 'error' ? <ErrorState /> : null}
 
-      <div className="cari-top">
-        <section className="stat-row" aria-label="Ringkasan hasil">
-          <StatCard
-            tone="orange"
-            icon="list"
-            label="Formasi cocok"
-            value={loaded ? number(totalExact) : '-'}
-            sub={loaded ? `dari ${number(totals.formasi)} baris CPNS di portal` : undefined}
-            share={loaded ? { part: totalExact, total: totals.formasi, of: 'formasi' } : undefined}
-          />
-          <StatCard
-            tone="blue"
-            icon="seat"
-            label="Kursi pada hasil"
-            value={loaded ? number(totalSeats) : '-'}
-            sub={loaded ? `dari ${number(totals.kursi)} kursi di portal` : undefined}
-            share={loaded ? { part: totalSeats, total: totals.kursi, of: 'kursi' } : undefined}
-          />
-          <StatCard
-            tone="green"
-            icon="building"
-            label="Instansi cocok"
-            value={loaded ? number(instansiCocok) : '-'}
-            sub={loaded ? `dari ${number(totals.instansi)} instansi di portal` : undefined}
-            share={loaded ? { part: instansiCocok, total: totals.instansi, of: 'instansi' } : undefined}
-          />
-        </section>
-        <CountdownCard />
+      <div className="cari-tabs">
+        <span className="cari-tab" aria-current="page">
+          Formasi 2026
+        </span>
+        <Link className="cari-tab" href="/riwayat-2024">
+          Formasi 2024
+        </Link>
       </div>
 
-      <div className="card">
-        <div className="chips" role="group" aria-label="Jenjang pendidikan" title={TAB_NOTE}>
-          <button type="button" className="chip" aria-pressed={chipLevel === null} onClick={() => pickChip(null)}>
-            Semua
-            {loaded ? <span className="count-chip">{number(totals.formasi)}</span> : null}
-          </button>
-          {levelChips.filter((c) => c.count >= MIN_TAB || (chipLevel !== null && sameLevel(chipLevel, c.value))).map((chip) => (
+      <div className="cari-grid">
+        <aside className="cari-rail" aria-label="Filter formasi">
+          <div className="rail-head">
+            <h2 className="rail-title">Filter{activeFilters > 0 ? ` (${activeFilters})` : ''}</h2>
             <button
-              key={chip.key}
               type="button"
-              className="chip"
-              aria-pressed={chipLevel !== null && sameLevel(chipLevel, chip.value)}
-              onClick={() => pickChip(chip.value)}
+              className="btn btn-quiet rail-toggle"
+              aria-expanded={filtersOpen}
+              aria-controls="filter-rail"
+              onClick={() => setFiltersOpen((o) => !o)}
             >
-              {chip.label}
-              <span className="count-chip" title={TAB_NOTE}>
-                {number(chip.count)}
-              </span>
-            </button>
-          ))}
-        </div>
+              <Icon name="sliders" size={16} />
+              Filter
+            </button>          </div>
+          <div className="rail-body" id="filter-rail" data-open={filtersOpen ? 'true' : 'false'}>
+            <div className="rail-field">
+              <label htmlFor="f-instansi">Instansi</label>
+              <select id="f-instansi" value={filters.instansi} onChange={(e) => setFilter('instansi', e.target.value)}>
+                <option value="">Semua instansi</option>
+                {[...knownInstansi].sort().map((i) => (
+                  <option key={i} value={i}>
+                    {i}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="rail-field">
+              <label htmlFor="f-level">Jenjang</label>
+              <select
+                id="f-level"
+                value={chipLevel ?? ''}
+                onChange={(e) => pickChip(e.target.value === '' ? null : e.target.value)}
+              >
+                <option value="">Semua jenjang</option>
+                {levelChips.map((c) => (
+                  <option key={c.key} value={c.value}>
+                    {c.label} ({number(c.count)})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="rail-field">
+              <label htmlFor="f-lokasi">Lokasi</label>
+              <select id="f-lokasi" value={filters.lokasi} onChange={(e) => setFilter('lokasi', e.target.value)}>
+                <option value="">Semua lokasi</option>
+                {knownLokasi.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+                {filters.lokasi && !knownLokasi.includes(filters.lokasi) ? (
+                  <option value={filters.lokasi}>{filters.lokasi}</option>
+                ) : null}
+              </select>
+            </div>
+            <div className="rail-field">
+              <label htmlFor="f-jenis">Jenis formasi</label>
+              <select id="f-jenis" value={filters.jenis} onChange={(e) => setFilter('jenis', e.target.value)}>
+                <option value="">Semua jenis</option>
+                {[...knownJenis].sort().map((j) => (
+                  <option key={j} value={j}>
+                    {j}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="rail-field">
+              <label htmlFor="f-sort">Urutkan</label>
+              <select
+                id="f-sort"
+                value={url.sort}
+                onChange={(e) => push({ sort: e.target.value as UrlState['sort'] })}
+              >
+                {SORTS.map((s) => (
+                  <option key={s} value={s}>
+                    {SORT_LABEL[s]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {hasFilter ? (
+              <button type="button" className="rail-clear" onClick={clearFilters}>
+                Hapus filter
+              </button>
+            ) : null}
+            {hit.note ? (
+              <p className="rail-note" role="status">
+                {hit.note}
+              </p>
+            ) : null}
+          </div>
+        </aside>
 
-      <form className="toolbar" onSubmit={onSubmit} role="search" aria-label="Cari formasi">
-        <div className="search-wrap">
-          <label htmlFor="q" className="visually-hidden">
-            Jurusan pendidikan
-          </label>
-          <Icon name="search" />
-          <input
-            id="q"
-            name="q"
-            type="search"
-            value={text}
-            maxLength={80}
-            autoComplete="off"
-            aria-describedby="q-hint"
-            placeholder="Cari jurusan, contoh: INFORMATIKA"
-            onChange={(e) => {
-              setText(e.target.value);
-              setShowSuggest(true);
-            }}
-            onFocus={() => setShowSuggest(true)}
-            onBlur={() => window.setTimeout(() => setShowSuggest(false), 120)}
-          />
-          <p className="hint field-hint" id="q-hint">
-            Minimal 3 huruf. Awali dengan jenjang, mis. S-1 INFORMATIKA, untuk membatasi jenjang.
-          </p>
-          {showSuggest && suggestions.length > 0 ? (
-            <ul className="autocomplete" aria-label="Saran jurusan">
-              {suggestions.map((t) => (
-                <li key={t}>
+        <div className="cari-main">
+          <div>
+            <form className="search-bar" onSubmit={onSubmit} role="search" aria-label="Cari formasi">
+              <Icon name="search" size={18} />
+              <label htmlFor="q" className="visually-hidden">
+                Cari jabatan, jurusan, instansi
+              </label>
+              <input
+                id="q"
+                name="q"
+                type="search"
+                value={text}
+                maxLength={80}
+                autoComplete="off"
+                aria-describedby="q-hint"
+                placeholder="Cari jabatan, jurusan, instansi"
+                onChange={(e) => {
+                  setText(e.target.value);
+                  setShowSuggest(true);
+                }}
+                onFocus={() => setShowSuggest(true)}
+                onBlur={() => window.setTimeout(() => setShowSuggest(false), 120)}
+              />
+              <button type="submit" className="btn btn-primary">
+                Cari
+              </button>
+              {showSuggest && suggestions.length > 0 ? (
+                <ul className="autocomplete" aria-label="Saran jurusan">
+                  {suggestions.map((t) => (
+                    <li key={t}>
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => {
+                          setText(t);
+                          setShowSuggest(false);
+                          push({ q: t });
+                        }}
+                      >
+                        {t}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </form>
+            <p className="search-hint" id="q-hint">
+              Minimal 3 huruf.
+            </p>
+            {url.q ? (
+              <div className="active-query">
+                <span className="query-chip">
+                  <span>Cari: {url.q}</span>
                   <button
                     type="button"
-                    onMouseDown={(e) => e.preventDefault()}
+                    className="query-chip-clear"
+                    aria-label={`Hapus kata kunci ${url.q}`}
                     onClick={() => {
-                      setText(t);
+                      setText('');
                       setShowSuggest(false);
-                      push({ q: t });
+                      push({ q: '' });
                     }}
                   >
-                    {t}
+                    <Icon name="close" size={14} />
                   </button>
-                </li>
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="chips" role="group" aria-label="Jenjang pendidikan" title={TAB_NOTE}>
+            <button type="button" className="chip" aria-pressed={chipLevel === null} onClick={() => pickChip(null)}>
+              Semua
+              {loaded ? <span className="count-chip">{number(totals.formasi)}</span> : null}
+            </button>
+            {levelChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                className="chip"
+                aria-pressed={chipLevel !== null && sameLevel(chipLevel, chip.value)}
+                onClick={() => pickChip(chip.value)}
+              >
+                {chip.label}
+                <span className="count-chip" title={TAB_NOTE}>
+                  {number(chip.count)}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="result-head">
+            <p className="result-count" id="result-count" aria-live="polite" role="status">
+              {searchText}
+            </p>
+            <div className="status-group" role="group" aria-label="Status riwayat 2024">
+              <details className="status-help">
+                <summary aria-label="Tentang Riwayat 2024" title="Tentang Riwayat 2024">
+                  ?
+                </summary>
+                <p className="hint status-help-body">
+                  Status hanya ada untuk {number(matched)} formasi yang cocok persis dengan data 2024 kami (jumlah peserta
+                  SKD dibanding kursi 2024). {STATUS_RULE} Bukan prediksi 2026.
+                </p>
+              </details>
+              <div className="seg">
+                {STATUSES.map((s) => {
+                  const n = perStatus?.[s] ?? 0;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-disabled={n === 0 ? true : undefined}
+                      aria-pressed={statusPick === s}
+                      title={n === 0 ? SEG_OFF : undefined}
+                      onClick={() => {
+                        if (n > 0) pickStatus(s);
+                      }}
+                    >
+                      {STATUS_LABEL[s]}
+                      <span className="n">{number(n)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {state.status === 'ready' && rows && totalExact === 0 ? (
+            <p className="empty">
+              Tidak ada formasi yang cocok dengan filter ini. Coba kata kunci lain atau longgarkan filter instansi,
+              lokasi, dan jenis formasi.
+            </p>
+          ) : null}
+
+          {totalExact > 0 ? (
+            <ul className="card-list">
+              {pageRows.map((h) => (
+                <VacancyCard key={h.v.id} hit={h} />
               ))}
             </ul>
           ) : null}
-        </div>
-        <button type="submit" className="btn btn-primary">
-          Cari
-        </button>
-        <button
-          type="button"
-          className="btn btn-quiet"
-          aria-expanded={filtersOpen}
-          aria-controls="filter-panel"
-          onClick={() => setFiltersOpen((o) => !o)}
-        >
-          <Icon name="sliders" />
-          Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-        </button>
-        {hasFilter ? (
-          <button type="button" className="btn btn-quiet" onClick={clearFilters}>
-            Hapus filter
-          </button>
-        ) : null}
-        <span className="spacer" />
-        <div className="status-group" role="group" aria-label="Status riwayat 2024">
-          <span className="status-group-label">Riwayat 2024</span>
-          <details className="status-help">
-            <summary aria-label="Tentang Riwayat 2024" title="Tentang Riwayat 2024">
-              ?
-            </summary>
-            <p className="hint status-help-body">
-              Status hanya ada untuk {number(matched)} formasi yang cocok persis dengan data 2024 kami (jumlah peserta
-              SKD dibanding kursi 2024). {STATUS_RULE} Bukan prediksi 2026.
+
+          {totalExact > 0 ? (
+            <Pager
+              page={page}
+              pages={pages}
+              total={totalExact}
+              from={from}
+              to={to}
+              size={size}
+              onPage={(p) => writeUrl({ ...url, page: p })}
+              onSize={(n) => writeUrl({ ...url, size: n, page: 1 })}
+            />
+          ) : null}
+
+          {relatedRows.length > 0 ? (
+            <details className="related">
+              <summary>{number(hit.related.length)} nama jurusan mirip, bukan otomatis memenuhi syarat</summary>
+              <p className="hint">
+                Nama jurusan mirip, bukan otomatis memenuhi syarat. Cek ijazah dan PermenPAN/instansi.
+              </p>
+              <ul className="related-list">
+                {relatedRows.map((h) => (
+                  <VacancyCard key={h.v.id} hit={h} />
+                ))}
+              </ul>
+            </details>
+          ) : null}
+
+          {loaded ? (
+            <p className="result-count">
+              {number(instansiCocok)} instansi dari {number(totals.instansi)} memuat hasil ini ·{' '}
+              {number(totalSeats)} kursi di hasil ini
             </p>
-          </details>
-          <div className="seg">
-            {STATUSES.map((s) => {
-              const n = perStatus?.[s] ?? 0;
-              return (
-                <button
-                  key={s}
-                  type="button"
-                  aria-disabled={n === 0 ? true : undefined}
-                  aria-pressed={statusPick === s}
-                  title={n === 0 ? SEG_OFF : undefined}
-                  onClick={() => {
-                    if (n > 0) pickStatus(s);
-                  }}
-                >
-                  {STATUS_LABEL[s]}
-                  <span className="n">{number(n)}</span>
-                </button>
-              );
-            })}
-          </div>
+          ) : null}
         </div>
-      </form>
 
-      <div className="filter-panel" id="filter-panel" hidden={!filtersOpen}>
-        <div className="filter-grid">
-          <div className="field">
-            <label htmlFor="f-instansi">Instansi</label>
-            <select id="f-instansi" value={filters.instansi} onChange={(e) => setFilter('instansi', e.target.value)}>
-              <option value="">Semua instansi</option>
-              {[...knownInstansi].sort().map((i) => (
-                <option key={i} value={i}>
-                  {i}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="f-level">Jenjang lain</label>
-            <select
-              id="f-level"
-              value={chipLevel !== null && minorChips.some((c) => sameLevel(chipLevel, c.value)) ? chipLevel : ''}
-              onChange={(e) => pickChip(e.target.value === '' ? null : e.target.value)}
-            >
-              <option value="">Tidak dipilih</option>
-              {minorChips.map((c) => (
-                <option key={c.key} value={c.value}>
-                  {c.label} ({number(c.count)})
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="f-jenis">Jenis formasi</label>
-            <select id="f-jenis" value={filters.jenis} onChange={(e) => setFilter('jenis', e.target.value)}>
-              <option value="">Semua jenis</option>
-              {[...knownJenis].sort().map((j) => (
-                <option key={j} value={j}>
-                  {j}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="f-jabatan">Jabatan</label>
-            <input id="f-jabatan" type="search" value={filters.jabatan} maxLength={80} onChange={(e) => setFilter('jabatan', e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="f-lokasi">Lokasi</label>
-            <input id="f-lokasi" type="search" value={filters.lokasi} maxLength={80} onChange={(e) => setFilter('lokasi', e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="f-age">Usia (15 sampai 70)</label>
-            <input id="f-age" type="number" inputMode="numeric" min={15} max={70} value={filters.age} onChange={(e) => setFilter('age', e.target.value)} />
-          </div>
+        <div className="cari-side">
+          <CountdownCard />
+          <section className="side-card" aria-labelledby="h-riwayat">
+            <h2 className="side-card-head" id="h-riwayat">
+              <span className="side-icon">
+                <Icon name="history" size={18} />
+              </span>
+              Riwayat 2024
+            </h2>
+            {loaded ? (
+              <p className="side-stat-copy">
+                <strong>{number(matched)}</strong> dari <strong>{number(totals.formasi)}</strong> formasi punya riwayat
+                pelamar 2024.
+              </p>
+            ) : (
+              <p className="side-stat-copy">Memuat data portal.</p>
+            )}
+            <Link className="side-more" href="/riwayat-2024">
+              Pelajari
+              <Icon name="arrowRight" size={14} />
+            </Link>
+          </section>
         </div>
-        {hit.note ? (
-          <p className="hint" role="status">
-            {hit.note}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="result-line">
-        <p className="totals" id="result-count" aria-live="polite" role="status">
-          {searchText}
-        </p>
-      </div>
-
-      {state.status === 'ready' && rows && totalExact === 0 ? (
-        <p className="empty">
-          Tidak ada formasi yang cocok dengan saringan ini. Coba kata kunci lain atau longgarkan saringan instansi,
-          lokasi, dan usia.
-        </p>
-      ) : null}
-
-      {state.status === 'loading' ? <SkeletonRows rows={6} /> : null}
-
-      {totalExact > 0 ? <ResultTable hits={pageRows} related={false} /> : null}
-
-      {visible < totalExact ? (
-        <div className="load-more">
-          <button
-            type="button"
-            className="btn btn-quiet"
-            aria-describedby="result-count"
-            onClick={() => setBatch({ filters: batchKey, count: visible + BATCH })}
-          >
-            Muat lebih banyak
-          </button>
-        </div>
-      ) : null}
-
-      {relatedRows.length > 0 ? (
-        <details className="related">
-          <summary>{number(hit.related.length)} nama jurusan mirip, bukan otomatis memenuhi syarat</summary>
-          <p className="hint" style={{ marginTop: 8 }}>
-            Nama jurusan mirip, bukan otomatis memenuhi syarat. Cek ijazah dan PermenPAN/instansi.
-          </p>
-          <ResultTable hits={relatedRows} related />
-        </details>
-      ) : null}
       </div>
     </>
   );

@@ -18,7 +18,6 @@ export default function Riwayat() {
   return (
     <PageShell title="Riwayat 2024">
       <div className="page-head">
-        <h1>Riwayat 2024 (tidak dicocokkan ke formasi 2026)</h1>
         <p className="lede">
           Agregat per kelompok formasi dari sumber resmi instansi. Halaman ini menampilkan seluruh kelompok yang
           dipublikasikan, bukan hanya yang cocok ke formasi 2026.

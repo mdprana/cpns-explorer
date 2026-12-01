@@ -23,6 +23,7 @@ test('banner renders the acquisition line for fresh live data', () => {
   assert.ok(html.includes('Data portal diambil'));
   assert.ok(html.includes('30 Nov 2026, 14:13 WITA'));
   assert.ok(html.includes('role="status"'));
+  assert.ok(!html.includes('<svg'));
 });
 
 test('banner renders the stale notice for old live data', () => {
@@ -30,7 +31,9 @@ test('banner renders the stale notice for old live data', () => {
     createElement(BannerView, { banner: banner(meta({ acquired_at: '2026-11-30T03:00:00Z' }), NOW) }),
   );
   assert.ok(html.includes('Data portal diambil'));
-  assert.ok(html.includes('Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui'));
+  assert.ok(html.includes('<svg'));
+  assert.ok(html.includes('width="16"'));
+  assert.ok(html.includes('<strong>Server SSCASN BKN sedang tidak merespons</strong>, jadi data belum bisa diperbarui'));
 });
 
 test('banner renders the snapshot fallback notice', () => {
@@ -38,8 +41,10 @@ test('banner renders the snapshot fallback notice', () => {
     createElement(BannerView, { banner: banner(meta({ source: 'snapshot' }), NOW) }),
   );
   assert.ok(html.includes('Data portal diambil'));
+  assert.ok(html.includes('<svg'));
+  assert.ok(html.includes('width="16"'));
   assert.ok(html.includes('dari salinan tersimpan'));
-  assert.ok(html.includes('Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui'));
+  assert.ok(html.includes('<strong>Server SSCASN BKN sedang tidak merespons</strong>, jadi data belum bisa diperbarui'));
 });
 
 test('banner renders nothing without a banner', () => {

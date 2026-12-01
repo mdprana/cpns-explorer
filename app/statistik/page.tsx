@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Statistik() {
   return (
-    <PageShell title="Statistik">
+    <PageShell title="Statistik formasi CPNS 2026">
       <StatistikClient />
     </PageShell>
   );

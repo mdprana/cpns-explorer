@@ -5,9 +5,8 @@ export const metadata = { title: 'Tentang | CPNS Explorer' };
 
 export default function About() {
   return (
-    <PageShell title="Tentang">
+    <PageShell title="Tentang CPNS Explorer">
       <div className="page-head">
-        <h1>Tentang CPNS Explorer</h1>
         <p className="lede">
           Pencarian formasi CPNS dari portal SSCASN, dengan konteks nilai 2024 hanya untuk formasi yang cocok persis.
         </p>

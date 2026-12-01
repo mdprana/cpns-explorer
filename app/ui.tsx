@@ -98,6 +98,38 @@ export function jenjangLabels(v: Vacancy): string[] {
   return [...out];
 }
 
+/** Raw level codes (S-1, D-IV) in the order the portal lists them, deduped. */
+export function jenjangLevels(v: Vacancy): string[] {
+  const out = new Set<string>();
+  for (const t of v.pendidikan) {
+    const level = levelOf(normalizeKey(t));
+    if (level) out.add(level);
+  }
+  return [...out];
+}
+
+/** Two-letter tile initial from an instansi name. */
+export function initials(name: string): string {
+  const words = name.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (words.length === 0) return '?';
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+/** Rupiah in millions with Indonesian decimals, e.g. 6360320 -> "6,36 jt". */
+export function juta(n: number): string {
+  const v = n / 1_000_000;
+  const s = v.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return `${s.replace('.', ',')} jt`;
+}
+
+/** Chip text for the salary range, or null when the portal states no salary. */
+export function gajiChip(v: Vacancy): string | null {
+  if (v.gajiMin === null || v.gajiMax === null) return null;
+  if (v.gajiMin === v.gajiMax) return `Rp ${juta(v.gajiMin)}`;
+  return `Rp ${juta(v.gajiMin)} – ${juta(v.gajiMax)}`;
+}
+
 export function lokasiText(v: Vacancy): string {
   return v.lokasi.length > 3 ? `${v.lokasi.slice(0, 3).join(', ')}, dan ${v.lokasi.length - 3} lainnya` : v.lokasi.join(', ');
 }

@@ -38,6 +38,7 @@ function DataCard() {
         {label}
       </p>
       {meta ? <p className="data-card-note">{wita(meta.acquired_at)}</p> : null}
+      <p className="data-card-foot">Tidak berafiliasi dengan BKN</p>
     </div>
   );
 }
@@ -57,8 +58,25 @@ export function DashFooter() {
   );
 }
 
-/** `title` is the topbar section label; each page renders its own h1 inside `children`. */
-export function PageShell({ title, wide = false, children }: { title: string; wide?: boolean; children: ReactNode }) {
+/**
+ * `title` is the topbar heading, `subtitle` the one honest line under it. Each page renders
+ * its own body content inside `children`.
+ */
+export function PageShell({
+  title,
+  subtitle,
+  wide = false,
+  headingInPage = false,
+  topbarBack,
+  children,
+}: {
+  title: string;
+  subtitle?: ReactNode;
+  wide?: boolean;
+  headingInPage?: boolean;
+  topbarBack?: { href: string; label: string };
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -78,7 +96,7 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
     <div className="app">
       <aside id="sidebar" className={open ? 'active' : undefined} aria-label="Menu situs">
         <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="CPNS Explorer, ke beranda">
-          <LogoMark size={36} />
+          <LogoMark size={32} />
           <Wordmark />
         </Link>
         <nav aria-label="Navigasi utama">
@@ -94,7 +112,7 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                   >
-                    <Icon name={item.icon} size={20} />
+                    <Icon name={item.icon} size={16} />
                     <span className="nav-label">{item.label}</span>
                   </Link>
                 </li>
@@ -112,22 +130,33 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
             ref={toggle}
             type="button"
             className="icon-btn menu-btn"
-            aria-label="Buka menu"
+            aria-label="Menu"
             aria-expanded={open}
             aria-controls="sidebar"
             onClick={() => setOpen((o) => !o)}
           >
             <Icon name={open ? 'close' : 'menu'} size={20} />
           </button>
-          <p className="topbar-title">{title}</p>
+          {topbarBack ? (
+            <Link href={topbarBack.href} className="back-link topbar-back">
+              <Icon name="arrowLeft" size={16} />
+              {topbarBack.label}
+            </Link>
+          ) : null}
+          {!headingInPage ? (
+            <div className="topbar-text">
+              <h1 className="topbar-title">{title}</h1>
+              {subtitle}
+            </div>
+          ) : null}
           <span className="spacer" />
           <a
-            className="btn btn-primary portal-link"
+            className="btn btn-secondary portal-link"
             href="https://sscasn.bkn.go.id"
             rel="noopener noreferrer"
             aria-label="Portal SSCASN (tab baru)"
           >
-            <Icon name="external" size={16} />
+            <Icon name="external" size={14} />
             <span className="portal-label">Portal SSCASN</span>
           </a>
         </header>
