@@ -66,9 +66,9 @@ test('wrong envelope keys', () => {
   assert.throws(() => decodeFeed({ ...base(), extra: 1 }), /envelope keys/);
 });
 
-test('over 4 MiB wire rejects, empty codec control ok', () => {
-  const big = 'x'.repeat(4 * 1024 * 1024 + 1);
-  assert.throws(() => parseFeedText(JSON.stringify({ v: 1, meta, dicts: [], rows: [], pad: big })), /4 MiB/);
+test('over 8 MiB wire rejects, empty codec control ok', () => {
+  const big = 'x'.repeat(8 * 1024 * 1024 + 1);
+  assert.throws(() => parseFeedText(JSON.stringify({ v: 1, meta, dicts: [], rows: [], pad: big })), /8 MiB/);
   const empty = encodeFeed([], { ...meta, cpns_rows: 0, seats: 0 });
   assert.deepEqual(decodeFeed(empty).rows, []);
   assert.deepEqual(decodeFeed(encodeFeed([], { ...meta, cpns_rows: 0, seats: 0 })).meta, { ...meta, cpns_rows: 0, seats: 0 });

@@ -1,7 +1,7 @@
 import { parseFeedText, WireError, type FeedMeta, type Vacancy } from './wire.ts';
 
 export const FEED_URL = '/data/feed.json';
-export const CLIENT_BODY_CAP = 4 * 1024 * 1024;
+export const CLIENT_BODY_CAP = 8 * 1024 * 1024;
 
 export type FeedErrorKind = 'network' | 'status' | 'too-large' | 'decode';
 
@@ -17,7 +17,7 @@ export class FeedLoadError extends Error {
 export type FeedResult = { meta: FeedMeta; rows: Vacancy[] };
 
 /**
- * Fetch the WireFeed with a hard 4 MiB body cap and decode it once.
+ * Fetch the WireFeed with a hard 8 MiB body cap and decode it once.
  * Default fetch options are kept as-is (no hand-set cache headers, spec C2).
  */
 export async function fetchFeed(

@@ -4,8 +4,8 @@ import {
   type FeedMeta, type Vacancy, type WireFeed,
 } from './wire.ts';
 
-export const UPSTREAM_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/spf';
-export const BASELINE_ROWS = 7243;
+export const UPSTREAM_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/spf/01a1f6d0-b9de-7098-8ffc-ea929f5ad285';
+export const BASELINE_ROWS = 21429;
 export const TIMEOUT_MS = 20_000;
 
 export type RawRow = Record<string, unknown>;
@@ -117,7 +117,7 @@ export async function fetchUpstream(timeoutMs = TIMEOUT_MS): Promise<unknown> {
     cache: 'no-store',
     signal: AbortSignal.timeout(timeoutMs),
     redirect: 'error',
-    headers: { accept: 'application/json' },
+    headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36' },
   });
   if (!res.ok) throw new FeedError(`upstream status ${res.status}`);
   return JSON.parse(await readCappedText(res, MAX_BODY));

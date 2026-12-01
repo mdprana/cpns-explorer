@@ -21,12 +21,12 @@ test('BALI does not match BALIKPAPAN', () => {
   assert.ok(hit2.exact.length > 0);
 });
 
-test('INFORMATIKA has 4 exact tokens in snapshot', () => {
+test('INFORMATIKA has 5 exact tokens in snapshot', () => {
   const q = parseQuery('INFORMATIKA');
   const tokens = new Set<string>();
   for (const r of rows) for (const t of r.pendidikan) if (matchToken(t, q, null) === 'exact') tokens.add(t);
-  assert.equal(tokens.size, 4);
-  assert.deepEqual([...tokens].sort(), ['D-III INFORMATIKA', 'D-IV INFORMATIKA', 'S-1 INFORMATIKA', 'S-3 INFORMATIKA']);
+  assert.equal(tokens.size, 5);
+  assert.deepEqual([...tokens].sort(), ['D-III INFORMATIKA', 'D-IV INFORMATIKA', 'S-1 INFORMATIKA', 'S-2 INFORMATIKA', 'S-3 INFORMATIKA']);
 });
 
 test('S-1 INFORMATIKA is not D-III INFORMATIKA', () => {

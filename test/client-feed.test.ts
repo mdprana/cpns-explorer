@@ -80,6 +80,6 @@ test('invalid utf-8 body is a decode error', async () => {
   );
 });
 
-test('client cap is 4 MiB', () => {
-  assert.equal(CLIENT_BODY_CAP, 4 * 1024 * 1024);
+test('client cap is 8 MiB', () => {
+  assert.equal(CLIENT_BODY_CAP, 8 * 1024 * 1024);
 });

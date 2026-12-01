@@ -35,7 +35,7 @@ assert(JSON.stringify(accepted.rows) === JSON.stringify(python.rows), 'fresh TS 
 
 const rebuilt = buildWire(accepted, decoded.meta.acquired_at, 'snapshot');
 const bytes = Buffer.byteLength(rebuilt.text);
-assert(bytes <= 4 * 1024 * 1024, `wire ${bytes} over 4 MiB`);
+assert(bytes <= 8 * 1024 * 1024, `wire ${bytes} over 8 MiB`);
 assert(JSON.stringify(decodeFeed(JSON.parse(rebuilt.text)).rows) === JSON.stringify(python.rows), 'round-trip');
 const reencoded = serializeFeed(encodeFeed(accepted.rows, decoded.meta));
 assert(Buffer.byteLength(reencoded) === bytes, 'encode not deterministic');

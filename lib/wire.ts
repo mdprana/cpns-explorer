@@ -1,6 +1,6 @@
 import { stripTags } from './text.ts';
 
-export const WIRE_LIMIT = 4 * 1024 * 1024;
+export const WIRE_LIMIT = 8 * 1024 * 1024;
 export const MAX_BODY = 64 * 1024 * 1024;
 
 export type Syarat = { text: string; mandatory: boolean };
@@ -178,12 +178,12 @@ export function decodeFeed(wire: unknown): { meta: FeedMeta; rows: Vacancy[] } {
 
 export function serializeFeed(wire: WireFeed): string {
   const text = JSON.stringify(wire);
-  if (new TextEncoder().encode(text).byteLength > WIRE_LIMIT) throw new WireError('wire over 4 MiB');
+  if (new TextEncoder().encode(text).byteLength > WIRE_LIMIT) throw new WireError('wire over 8 MiB');
   return text;
 }
 
 export function parseFeedText(text: string): { meta: FeedMeta; rows: Vacancy[] } {
-  if (new TextEncoder().encode(text).byteLength > WIRE_LIMIT) throw new WireError('wire over 4 MiB');
+  if (new TextEncoder().encode(text).byteLength > WIRE_LIMIT) throw new WireError('wire over 8 MiB');
   return decodeFeed(JSON.parse(text));
 }
 
