@@ -3,7 +3,7 @@ import { PageShell } from '../shell.tsx';
 import { SearchClient } from '../search-client.tsx';
 
 export const metadata = {
-  title: 'Cari formasi CPNS 2026 | CPNS explorer',
+  title: 'Cari formasi CPNS 2026 | CPNS Explorer',
   description:
     'Telusuri formasi CPNS SSCASN berdasarkan jurusan pendidikan. Tidak berafiliasi dengan BKN.',
 };

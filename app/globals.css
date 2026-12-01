@@ -307,6 +307,21 @@ select:hover {
   color: #713f12;
 }
 
+.banner-date {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.banner.snapshot .banner-date,
+.banner.stale .banner-date {
+  color: #b91c1c;
+}
+
+.banner.fresh .banner-date {
+  color: #047857;
+}
+
 .error-box {
   margin: 0 0 16px;
   border: 1px solid #fecaca;
@@ -629,11 +644,11 @@ button.tag {
 
 .wordmark {
   color: var(--orange-text);
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  text-transform: lowercase;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .nav-list {
@@ -1690,6 +1705,10 @@ ol.requirements > li {
   gap: 10px;
   text-decoration: none;
   min-height: 44px;
+}
+
+.l-brand .wordmark {
+  font-size: 22px;
 }
 
 .l-nav {

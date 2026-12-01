@@ -77,7 +77,7 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
   return (
     <div className="app">
       <aside id="sidebar" className={open ? 'active' : undefined} aria-label="Menu situs">
-        <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="cpnsexplorer, ke beranda">
+        <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="CPNS Explorer, ke beranda">
           <LogoMark size={36} />
           <Wordmark />
         </Link>

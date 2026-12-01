@@ -1,4 +1,4 @@
-# CPNS explorer
+# CPNS Explorer
 
 Public, no-login explorer for SSCASN CPNS vacancies. Type an education major and see which current
 CPNS formasi list it, plus bounded 2024 score context only where an exact, unambiguous 2024 match

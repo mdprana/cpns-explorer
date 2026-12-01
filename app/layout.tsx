@@ -20,7 +20,7 @@ const caveat = localFont({
 });
 
 export const metadata = {
-  title: 'CPNS explorer',
+  title: 'CPNS Explorer',
   description: 'Telusuri formasi CPNS SSCASN berdasarkan jurusan pendidikan. Tidak berafiliasi dengan BKN.',
 };
 

@@ -422,7 +422,7 @@ export function SearchClient() {
           onClick={() => setFiltersOpen((o) => !o)}
         >
           <Icon name="sliders" />
-          Saringan{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+          Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
         </button>
         {hasFilter ? (
           <button type="button" className="btn btn-quiet" onClick={clearFilters}>

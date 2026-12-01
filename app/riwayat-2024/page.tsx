@@ -5,7 +5,7 @@ import { GROUPS, SOURCES, isSuppressed } from '../../lib/history.ts';
 
 const SUPPRESSED_TEXT = 'jumlah terlalu kecil untuk ditampilkan';
 
-export const metadata = { title: 'Riwayat 2024 | CPNS explorer' };
+export const metadata = { title: 'Riwayat 2024 | CPNS Explorer' };
 
 export default function Riwayat() {
   const bySource = new Map<string, typeof GROUPS>();

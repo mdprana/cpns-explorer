@@ -135,7 +135,7 @@ export function LogoMark({ size = 36 }: { size?: number }) {
 }
 
 export function Wordmark() {
-  return <span className="wordmark">cpnsexplorer</span>;
+  return <span className="wordmark">CPNS Explorer</span>;
 }
 
 /** Hand-drawn wavy underline for the hero keyword. */

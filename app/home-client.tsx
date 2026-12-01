@@ -94,7 +94,7 @@ const FEATURES = [
     eyebrow: 'Pencarian',
     title: 'Cari per jurusan',
     body: 'Ketik jurusan, lalu saring menurut jenjang, instansi, jabatan, lokasi, dan usia. Pencocokan memakai kata utuh pada pendidikan yang tertulis di portal.',
-    spec: ['Kata utuh pada token pendidikan portal, tanpa tabel sinonim', 'Saringan tersimpan di URL, bisa dibagikan'],
+    spec: ['Kata utuh pada token pendidikan portal, tanpa tabel sinonim', 'Filter tersimpan di URL, bisa dibagikan'],
   },
   {
     key: 'detail',
@@ -144,7 +144,7 @@ function Header() {
   return (
     <header className="l-header">
       <div className="l-header-in">
-        <Link href="/" className="l-brand" aria-label="cpnsexplorer, ke beranda">
+        <Link href="/" className="l-brand" aria-label="CPNS Explorer, ke beranda">
           <LogoMark size={36} />
           <Wordmark />
         </Link>
@@ -367,7 +367,7 @@ function Why() {
           </ul>
         </div>
         <div className="compare-new">
-          <h3>CPNS explorer</h3>
+          <h3>CPNS Explorer</h3>
           <ul>
             {NEW_WAY.map((t) => (
               <li key={t}>
@@ -770,7 +770,7 @@ function Footer() {
     <footer className="l-footer">
       <div className="l-footer-in">
         <div>
-          <Link href="/" className="l-brand" aria-label="cpnsexplorer, ke beranda">
+          <Link href="/" className="l-brand" aria-label="CPNS Explorer, ke beranda">
             <LogoMark size={36} />
             <Wordmark />
           </Link>
@@ -810,7 +810,7 @@ function Footer() {
         </div>
       </div>
       <div className="l-footer-bottom">
-        <p>© 2026 CPNS explorer</p>
+        <p>© 2026 CPNS Explorer</p>
         <p>Tidak berafiliasi dengan BKN.</p>
       </div>
     </footer>

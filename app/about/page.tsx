@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { PageShell } from '../shell.tsx';
 
-export const metadata = { title: 'Tentang | CPNS explorer' };
+export const metadata = { title: 'Tentang | CPNS Explorer' };
 
 export default function About() {
   return (
     <PageShell title="Tentang">
       <div className="page-head">
-        <h1>Tentang CPNS explorer</h1>
+        <h1>Tentang CPNS Explorer</h1>
         <p className="lede">
           Pencarian formasi CPNS dari portal SSCASN, dengan konteks nilai 2024 hanya untuk formasi yang cocok persis.
         </p>
@@ -49,7 +49,7 @@ export default function About() {
           Tidak ada tabel sinonim atau kesetaraan antar jenjang.
         </li>
         <li>
-          Saringan memuat instansi, jabatan, lokasi, jenis formasi, dan usia. Nilai yang tidak dikenal
+          Filter memuat instansi, jabatan, lokasi, jenis formasi, dan usia. Nilai yang tidak dikenal
           diabaikan dan dibuang dari URL.
         </li>
         <li>

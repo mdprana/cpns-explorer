@@ -16,7 +16,15 @@ export function number(n: number | null | undefined): string {
 
 export function BannerView({ banner }: { banner: Banner | null }): ReactNode {
   if (!banner) return null;
-  return createElement('p', { className: `banner ${banner.kind}`, role: 'status' }, banner.text);
+  // The acquisition time carries the trust signal, so it is emphasised instead of sitting in body copy.
+  const parts = banner.text.split(/(\d{1,2} [A-Za-z]+ \d{4}, \d{2}:\d{2} WITA)/);
+  return createElement(
+    'p',
+    { className: `banner ${banner.kind}`, role: 'status' },
+    parts.map((part, i) =>
+      i % 2 === 1 ? createElement('strong', { key: i, className: 'banner-date' }, part) : part,
+    ),
+  );
 }
 
 export function ErrorBox({ kind, onRetry }: { kind: FeedErrorKind; onRetry?: () => void }): ReactNode {
