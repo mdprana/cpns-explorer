@@ -86,7 +86,7 @@ function VacancyCard({ hit }: { hit: Hit }) {
   const lokasi = v.lokasi[0] ?? '';
   const pendidikan = v.pendidikan.length > 0 ? v.pendidikan.join(' / ') : '';
   const status = STATUS_MAP.get(v.id);
-  const hasRow3 = Boolean(status) || hit.related.length > 0;
+  const hasRow3 = Boolean(status) || hit.related.length > 0 || hit.exact.length > 0;
   return (
     <li>
       <Link href={`/formasi/${v.id}`} className="vac-card">
@@ -133,6 +133,17 @@ function VacancyCard({ hit }: { hit: Hit }) {
               >
                 {STATUS_LABEL[status.status]}
               </span>
+            ) : null}
+            {hit.exact.length > 0 ? (
+              <div className="cell-match">
+                <span className="hint">Cocok:</span>
+                {hit.exact.slice(0, 2).map((t) => (
+                  <span className="tag" key={t} title={t}>
+                    {t}
+                  </span>
+                ))}
+                {hit.exact.length > 2 ? <span className="hint">+{hit.exact.length - 2} lainnya</span> : null}
+              </div>
             ) : null}
             {hit.related.length > 0 ? <RelatedTags tags={hit.related} /> : null}
           </div>
