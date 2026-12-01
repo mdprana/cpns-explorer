@@ -1,22 +1,16 @@
-import { Suspense } from 'react';
 import { PageShell } from './shell.tsx';
-import { SearchClient } from './search-client.tsx';
+import { HomeClient } from './home-client.tsx';
 
 export const metadata = {
-  title: 'CPNS explorer',
+  title: 'CPNS explorer — formasi CPNS 2026 dari portal SSCASN',
   description:
-    'Telusuri formasi CPNS SSCASN berdasarkan jurusan pendidikan. Tidak berafiliasi dengan BKN.',
+    'Cari formasi CPNS 2026 menurut jurusan pendidikan, dengan konteks riwayat 2024 untuk formasi yang cocok persis. Tidak berafiliasi dengan BKN.',
 };
 
 export default function Home() {
   return (
-    <PageShell
-      title="Cari formasi CPNS"
-      lede="Ketik jurusan pendidikan, lalu saring formasi yang menerimanya di portal SSCASN. Semua angka berasal dari data portal, bukan perkiraan."
-    >
-      <Suspense fallback={<p className="hint">Memuat penyaring…</p>}>
-        <SearchClient />
-      </Suspense>
+    <PageShell title="Beranda" wide>
+      <HomeClient />
     </PageShell>
   );
 }

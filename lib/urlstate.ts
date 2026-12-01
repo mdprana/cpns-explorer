@@ -1,4 +1,5 @@
 import { LEVELS } from './text.ts';
+import { STATUSES, type Status } from './status.ts';
 
 export const PAGE_SIZE = 50;
 
@@ -10,14 +11,16 @@ export type UrlState = {
   lokasi: string;
   jenis: string;
   age: number | null;
+  status: Status | null;
   page: number;
 };
 
 export const EMPTY: UrlState = {
-  q: '', level: null, instansi: '', jabatan: '', lokasi: '', jenis: '', age: null, page: 1,
+  q: '', level: null, instansi: '', jabatan: '', lokasi: '', jenis: '', age: null, status: null, page: 1,
 };
 
 const LEVEL_SET: ReadonlySet<string> = new Set<string>(LEVELS);
+const STATUS_SET: ReadonlySet<string> = new Set<string>(STATUSES);
 
 /**
  * Parse query state. Unknown or malformed values are dropped, so a shared link can never
@@ -34,9 +37,11 @@ export function parseUrlState(params: URLSearchParams, known: { instansi?: Reado
   const ageRaw = params.get('age');
   const ageNum = ageRaw === null || ageRaw === '' ? null : Number(ageRaw);
   const age = ageNum !== null && Number.isInteger(ageNum) && ageNum >= 15 && ageNum <= 70 ? ageNum : null;
+  const rawStatus = params.get('status');
+  const status = rawStatus && STATUS_SET.has(rawStatus) ? (rawStatus as Status) : null;
   const pageNum = Number(params.get('page'));
   const page = Number.isInteger(pageNum) && pageNum >= 1 ? pageNum : 1;
-  return { q, level, instansi, jabatan, lokasi, jenis, age, page };
+  return { q, level, instansi, jabatan, lokasi, jenis, age, status, page };
 }
 
 /** Serialize state back to a query string. Empty values are omitted. */
@@ -49,6 +54,7 @@ export function serializeUrlState(s: UrlState): string {
   if (s.lokasi) p.set('lokasi', s.lokasi);
   if (s.jenis) p.set('jenis', s.jenis);
   if (s.age !== null) p.set('age', String(s.age));
+  if (s.status) p.set('status', s.status);
   if (s.page > 1) p.set('page', String(s.page));
   return p.toString();
 }
@@ -56,5 +62,5 @@ export function serializeUrlState(s: UrlState): string {
 /** True when the state carries no filter at all (used to hide the filter panel). */
 export function isEmptyState(s: UrlState): boolean {
   return s.q === '' && s.level === null && s.instansi === '' && s.jabatan === '' && s.lokasi === '' &&
-    s.jenis === '' && s.age === null && s.page === 1;
+    s.jenis === '' && s.age === null && s.status === null && s.page === 1;
 }

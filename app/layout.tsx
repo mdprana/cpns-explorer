@@ -1,6 +1,15 @@
 import type { ReactNode } from 'react';
+import localFont from 'next/font/local';
 import './globals.css';
 import { FeedProvider } from './feed-provider.tsx';
+
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '400 600',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 export const metadata = {
   title: 'CPNS explorer',
@@ -9,7 +18,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" className={inter.variable}>
       <body>
         <FeedProvider>{children}</FeedProvider>
       </body>

@@ -2,36 +2,32 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Icon, LogoMark, type IconName } from './icons.tsx';
+import { useDaysLeft } from './use-days-left.ts';
+import { countdownText } from '../lib/countdown.ts';
 
-const NAV = [
-  { href: '/', label: 'Cari formasi', match: (p: string) => p === '/' || p.startsWith('/formasi/') },
-  { href: '/riwayat-2024', label: 'Riwayat 2024', match: (p: string) => p === '/riwayat-2024' },
-  { href: '/about', label: 'Tentang', match: (p: string) => p === '/about' },
+type NavItem = { href: string; label: string; icon: IconName; match: (p: string) => boolean };
+
+const NAV: NavItem[] = [
+  { href: '/', label: 'Beranda', icon: 'home', match: (p) => p === '/' },
+  { href: '/cari', label: 'Cari formasi', icon: 'search', match: (p) => p.startsWith('/cari') || p.startsWith('/formasi/') },
+  { href: '/statistik', label: 'Statistik', icon: 'chart', match: (p) => p === '/statistik' },
+  { href: '/riwayat-2024', label: 'Riwayat 2024', icon: 'history', match: (p) => p === '/riwayat-2024' },
+  { href: '/about', label: 'Tentang', icon: 'info', match: (p) => p === '/about' },
 ];
 
-export function SiteHeader() {
-  const pathname = usePathname();
+function Countdown() {
+  const days = useDaysLeft();
   return (
-    <header className="site-header">
-      <nav aria-label="Navigasi utama">
-        <Link href="/" className="brand">
-          CPNS explorer
-        </Link>
-        <ul className="nav-list">
-          {NAV.map((item) => {
-            const active = item.match(pathname);
-            return (
-              <li key={item.href}>
-                <Link href={item.href} aria-current={active ? 'page' : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </header>
+    <div className="countdown" role="status">
+      <span className="pulse" aria-hidden="true" />
+      <p>
+        <strong>{countdownText(days)}.</strong>{' '}
+        <span className="countdown-note">Tanggal per sumber portal, cek ulang di SSCASN.</span>
+      </p>
+    </div>
   );
 }
 
@@ -50,16 +46,85 @@ export function SiteFooter() {
   );
 }
 
-export function PageShell({ title, lede, children }: { title: string; lede?: string; children: ReactNode }) {
+/** `title` is the topbar section label; each page renders its own h1 inside `children`. */
+export function PageShell({ title, wide = false, children }: { title: string; wide?: boolean; children: ReactNode }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
-    <>
-      <SiteHeader />
-      <main className="page">
-        <h1>{title}</h1>
-        {lede ? <p className="lede">{lede}</p> : null}
-        {children}
-      </main>
-      <SiteFooter />
-    </>
+    <div className="app">
+      <aside id="sidebar" className={open ? 'active' : undefined} aria-label="Menu situs">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          <LogoMark size={48} />
+          <span className="brand-text">
+            <span className="t-brand">CPNS explorer</span>
+            <span className="brand-sub">Data portal SSCASN</span>
+          </span>
+        </Link>
+        <nav aria-label="Navigasi utama">
+          <ul className="nav-list">
+            {NAV.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="nav-item"
+                    title={item.label}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <Icon name={item.icon} />
+                    <span className="nav-label">{item.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <p className="sidebar-note">
+          Tidak berafiliasi dengan BKN. Selalu cocokkan formasi final di sscasn.bkn.go.id.
+        </p>
+      </aside>
+      {open ? <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" /> : null}
+
+      <div className="main">
+        <header className="topbar">
+          <button
+            ref={toggle}
+            type="button"
+            className="icon-btn menu-btn"
+            aria-label="Buka menu"
+            aria-expanded={open}
+            aria-controls="sidebar"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Icon name={open ? 'close' : 'menu'} />
+          </button>
+          <p className="t-page topbar-title">{title}</p>
+          <span className="spacer" />
+          <a className="btn btn-secondary portal-link" href="https://sscasn.bkn.go.id" rel="noopener noreferrer">
+            <Icon name="external" />
+            <span className="portal-label">Portal SSCASN</span>
+            <span className="visually-hidden"> (tab baru)</span>
+          </a>
+        </header>
+        <Countdown />
+        <main className={wide ? 'page page-wide' : 'page'}>{children}</main>
+        <SiteFooter />
+      </div>
+    </div>
   );
 }

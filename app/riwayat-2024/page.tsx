@@ -16,10 +16,14 @@ export default function Riwayat() {
   }
 
   return (
-    <PageShell
-      title="Riwayat 2024 (tidak dicocokkan ke formasi 2026)"
-      lede="Agregat per kelompok formasi dari sumber resmi instansi. Halaman ini menampilkan seluruh kelompok yang dipublikasikan, bukan hanya yang cocok ke formasi 2026."
-    >
+    <PageShell title="Riwayat 2024">
+      <div className="page-head">
+        <h1>Riwayat 2024 (tidak dicocokkan ke formasi 2026)</h1>
+        <p className="lede">
+          Agregat per kelompok formasi dari sumber resmi instansi. Halaman ini menampilkan seluruh kelompok yang
+          dipublikasikan, bukan hanya yang cocok ke formasi 2026.
+        </p>
+      </div>
       <p className="hint">
         Cakupan: 2024 saja, 3 instansi. Nilai dengan jumlah terlalu kecil tidak ditampilkan.
       </p>
@@ -54,7 +58,7 @@ export default function Riwayat() {
                 </h3>
                 {g.lokasi_label ? <p className="hint">{g.lokasi_label}</p> : null}
                 <div
-                  className="table-scroll"
+                  className="table-scroll panel"
                   tabIndex={0}
                   role="region"
                   aria-label={`Tabel agregat ${g.id}`}
@@ -79,7 +83,7 @@ export default function Riwayat() {
                 </div>
 
                 <div
-                  className="table-scroll"
+                  className="table-scroll panel"
                   tabIndex={0}
                   role="region"
                   aria-label={`Tabel nilai per jenis ${g.id}`}
@@ -118,7 +122,7 @@ export default function Riwayat() {
                 </div>
 
                 <div
-                  className="table-scroll"
+                  className="table-scroll panel"
                   tabIndex={0}
                   role="region"
                   aria-label={`Tabel nilai terakhir ${g.id}`}
@@ -154,7 +158,7 @@ export default function Riwayat() {
         berasal dari peserta setelah seleksi administrasi, bukan jumlah pelamar.
       </p>
       <p>
-        <Link href="/">Kembali ke pencarian</Link>
+        <Link href="/cari">Kembali ke pencarian</Link>
       </p>
     </PageShell>
   );

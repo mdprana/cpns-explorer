@@ -5,10 +5,13 @@ export const metadata = { title: 'Tentang — CPNS explorer' };
 
 export default function About() {
   return (
-    <PageShell
-      title="Tentang CPNS explorer"
-      lede="Pencarian formasi CPNS dari portal SSCASN, dengan konteks nilai 2024 hanya untuk formasi yang cocok persis."
-    >
+    <PageShell title="Tentang">
+      <div className="page-head">
+        <h1>Tentang CPNS explorer</h1>
+        <p className="lede">
+          Pencarian formasi CPNS dari portal SSCASN, dengan konteks nilai 2024 hanya untuk formasi yang cocok persis.
+        </p>
+      </div>
       <h2>Sumber data</h2>
       <ul className="plain">
         <li>
@@ -94,7 +97,7 @@ export default function About() {
         (sscasn.bkn.go.id) sebelum mengambil keputusan.
       </p>
       <p>
-        <Link href="/">Kembali ke pencarian</Link>
+        <Link href="/cari">Kembali ke pencarian</Link>
       </p>
     </PageShell>
   );

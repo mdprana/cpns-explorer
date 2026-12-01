@@ -7,6 +7,8 @@ import { PageShell } from '../../shell.tsx';
 import { BannerView, ErrorBox, number } from '../../components.ts';
 import { SOURCES, groupById, isSuppressed, lookupHistory } from '../../../lib/history.ts';
 import { wita } from '../../../lib/banner.ts';
+import { Icon } from '../../icons.tsx';
+import { STATUS_LABEL, STATUS_RULE, statusFor } from '../../../lib/status.ts';
 import { compareSkd, parseScores, thresholds, type Part } from '../../../lib/score.ts';
 
 const SUPPRESSED_TEXT = 'jumlah terlalu kecil untuk ditampilkan';
@@ -116,7 +118,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
   if (state.status === 'error') {
     return (
-      <PageShell title="Formasi">
+      <PageShell title="Detail formasi">
         <ErrorBox kind={state.error?.kind ?? 'decode'} />
       </PageShell>
     );
@@ -124,7 +126,8 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
   if (state.status === 'loading' || !rows) {
     return (
-      <PageShell title="Formasi">
+      <PageShell title="Detail formasi">
+        <h1 className="visually-hidden">Detail formasi</h1>
         <p className="hint">Memuat data portal.</p>
       </PageShell>
     );
@@ -132,12 +135,13 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
   if (!vacancy) {
     return (
-      <PageShell title="Formasi tidak ditemukan">
-        <p>
+      <PageShell title="Detail formasi">
+        <h1>Formasi tidak ditemukan</h1>
+        <p className="lede">
           Formasi tidak ada di data portal per {meta ? wita(meta.acquired_at) : 'data portal'}.
         </p>
         <p>
-          <Link href="/">Kembali ke pencarian</Link>
+          <Link href="/cari">Kembali ke pencarian</Link>
         </p>
       </PageShell>
     );
@@ -145,9 +149,29 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
   const v = vacancy;
   const source = group ? SOURCES[group.source] : null;
+  const info = statusFor(v.id);
 
   return (
-    <PageShell title={v.jabatan} lede={`${v.instansi} · ${v.jenis}`}>
+    <PageShell title="Detail formasi">
+      <Link href="/cari" className="back-link">
+        <Icon name="arrowLeft" />
+        Kembali ke pencarian
+      </Link>
+      <div className="page-head">
+        <h1>{v.jabatan}</h1>
+        <p className="lede">
+          {v.instansi} · {v.jenis}
+        </p>
+        {info ? (
+          <p style={{ margin: '12px 0 0' }}>
+            <span className={`status status-${info.status}`}>{STATUS_LABEL[info.status]}</span>{' '}
+            <span className="hint">
+              Riwayat 2024: {number(info.peserta)} peserta SKD untuk {number(info.formasi)} kursi. {STATUS_RULE} Bukan
+              prediksi 2026.
+            </span>
+          </p>
+        ) : null}
+      </div>
       <Banner />
 
       <dl className="deflist">
@@ -250,7 +274,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
           </p>
 
           <div
-            className="table-scroll"
+            className="table-scroll panel"
             tabIndex={0}
             role="region"
             aria-label={`Tabel agregat ${group.id}`}
@@ -284,7 +308,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
           <h3>Nilai per jenis</h3>
           <div
-            className="table-scroll"
+            className="table-scroll panel"
             tabIndex={0}
             role="region"
             aria-label={`Tabel nilai per jenis ${group.id}`}
@@ -321,7 +345,7 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
 
           <h3>Nilai terakhir yang lolos tahap berikutnya</h3>
           <div
-            className="table-scroll"
+            className="table-scroll panel"
             tabIndex={0}
             role="region"
             aria-label={`Tabel nilai terakhir ${group.id}`}
@@ -356,7 +380,10 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
       <ScoreInput groupId={group ? group.id : null} />
 
       <p>
-        <Link href="/">Kembali ke pencarian</Link>
+        <Link href="/cari" className="back-link">
+          <Icon name="arrowLeft" />
+          Kembali ke pencarian
+        </Link>
       </p>
     </PageShell>
   );
