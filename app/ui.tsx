@@ -30,7 +30,7 @@ export function StatCard({
 }) {
   const pct = share && share.total > 0 ? Math.round((share.part / share.total) * 1000) / 10 : 0;
   return (
-    <div className="stat-card">
+    <div className="stat-card" data-tone={tone}>
       <span className={`icon-box tone-${tone}`}>
         <Icon name={icon} size={20} />
       </span>
