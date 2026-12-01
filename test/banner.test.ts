@@ -29,7 +29,7 @@ test('live older than 2h is stale', () => {
   const b = banner(m, NOW);
   assert.equal(b.kind, 'stale');
   assert.match(b.text, /^Data portal diambil /);
-  assert.match(b.text, /Pembaruan otomatis lebih lambat dari biasanya/);
+  assert.match(b.text, /Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui/);
   assert.equal(b.text.split('WITA').length - 1, 1);
 });
 
@@ -45,7 +45,7 @@ test('snapshot banner wins over live age rule', () => {
   assert.equal(b.kind, 'snapshot');
   assert.match(b.text, /^Data portal diambil /);
   assert.match(b.text, /dari salinan tersimpan/);
-  assert.match(b.text, /Pembaruan otomatis sedang tertunda/);
+  assert.match(b.text, /Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui/);
   assert.equal(b.text.split('WITA').length - 1, 1);
 });
 
@@ -72,12 +72,12 @@ test('wita renders UTC+8 wall time', () => {
 
 import { sourceNote } from '../lib/banner.ts';
 
-test('sourceNote is one line, one date format, tertunda only for snapshot', () => {
+test('sourceNote is one line, one date format, outage cause only for snapshot and stale', () => {
   const snap = sourceNote(meta({ source: 'snapshot' }), 'snapshot');
   assert.match(snap, /30 Nov 2026, 14:13 WITA/);
-  assert.match(snap, /Pembaruan otomatis sedang tertunda/);
+  assert.match(snap, /Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui/);
   assert.equal(snap.split('WITA').length - 1, 1);
   const fresh = sourceNote(meta(), 'fresh');
-  assert.ok(!fresh.includes('tertunda'));
+  assert.ok(!fresh.includes('tidak merespons'));
   assert.match(sourceNote(meta({ invalid_rows: 2 }), 'fresh'), /2 baris dilewati/);
 });

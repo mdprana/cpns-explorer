@@ -30,7 +30,7 @@ test('banner renders the stale notice for old live data', () => {
     createElement(BannerView, { banner: banner(meta({ acquired_at: '2026-11-30T03:00:00Z' }), NOW) }),
   );
   assert.ok(html.includes('Data portal diambil'));
-  assert.ok(html.includes('Pembaruan otomatis lebih lambat dari biasanya'));
+  assert.ok(html.includes('Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui'));
 });
 
 test('banner renders the snapshot fallback notice', () => {
@@ -39,7 +39,7 @@ test('banner renders the snapshot fallback notice', () => {
   );
   assert.ok(html.includes('Data portal diambil'));
   assert.ok(html.includes('dari salinan tersimpan'));
-  assert.ok(html.includes('Pembaruan otomatis sedang tertunda'));
+  assert.ok(html.includes('Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui'));
 });
 
 test('banner renders nothing without a banner', () => {

@@ -27,7 +27,7 @@ export function banner(meta: FeedMeta, nowMs: number): Banner {
   if (meta.source === 'snapshot') {
     return {
       kind: 'snapshot',
-      text: `Data portal diambil ${when} dari salinan tersimpan. Pembaruan otomatis sedang tertunda.${
+      text: `Data portal diambil ${when} dari salinan tersimpan. Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui.${
         skipped ? ` ${skipped}` : ''
       }`,
     };
@@ -35,7 +35,7 @@ export function banner(meta: FeedMeta, nowMs: number): Banner {
   if (ageHours(meta.acquired_at, nowMs) > STALE_HOURS) {
     return {
       kind: 'stale',
-      text: `Data portal diambil ${when}. Pembaruan otomatis lebih lambat dari biasanya.${
+      text: `Data portal diambil ${when}. Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui.${
         skipped ? ` ${skipped}` : ''
       }`,
     };
@@ -43,14 +43,14 @@ export function banner(meta: FeedMeta, nowMs: number): Banner {
   return { kind: 'fresh', text: `Data portal diambil ${when}${skipped ? `. ${skipped}` : ''}` };
 }
 
-/** One honest source line: date and time once, "tertunda" only when the copy is a snapshot. */
+/** One honest source line: date and time once, the outage cause only when the copy is a snapshot or stale. */
 export function sourceNote(meta: FeedMeta, kind: Banner['kind']): string {
   const when = wita(meta.acquired_at);
   const head =
     kind === 'snapshot'
-      ? `Salinan tersimpan dari portal SSCASN, diambil ${when}. Pembaruan otomatis sedang tertunda.`
+      ? `Salinan tersimpan dari portal SSCASN, diambil ${when}. Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui.`
       : kind === 'stale'
-        ? `Data dari portal SSCASN, diambil ${when}. Pembaruan otomatis lebih lambat dari biasanya.`
+        ? `Data dari portal SSCASN, diambil ${when}. Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui.`
         : `Data dari portal SSCASN, diambil ${when}.`;
   return meta.invalid_rows > 0 ? `${head} ${meta.invalid_rows} baris dilewati karena tidak valid.` : head;
 }

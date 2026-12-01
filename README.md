@@ -39,6 +39,9 @@ node scripts/snapshot.ts path/to/sscasn-raw.json 2026-11-30T06:13:00Z
 ```
 
 Without arguments `scripts/snapshot.ts` fetches the portal once and records the actual time.
+
+The workflow `.github/workflows/refresh-snapshot.yml` runs `scripts/refresh-snapshot.sh` every 30 minutes. It commits `data/snapshot.json` when the data changed or the copy is over 24 hours old. It only works while the BKN server responds; when it does not, the last snapshot stays.
+
 `node scripts/parity.ts path/to/sscasn-raw.json` compares every projected field against an
 independent Python projection.
 
