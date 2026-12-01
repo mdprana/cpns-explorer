@@ -5,7 +5,7 @@ import { GROUPS, SOURCES, isSuppressed } from '../../lib/history.ts';
 
 const SUPPRESSED_TEXT = 'jumlah terlalu kecil untuk ditampilkan';
 
-export const metadata = { title: 'Riwayat 2024 — CPNS explorer' };
+export const metadata = { title: 'Riwayat 2024 | CPNS explorer' };
 
 export default function Riwayat() {
   const bySource = new Map<string, typeof GROUPS>();
@@ -54,7 +54,7 @@ export default function Riwayat() {
             {groups.map((g) => (
               <article key={g.id}>
                 <h3>
-                  {g.jabatan} ({g.jenis_formasi}) — {g.instansi}
+                  {g.jabatan} ({g.jenis_formasi}), {g.instansi}
                 </h3>
                 {g.lokasi_label ? <p className="hint">{g.lokasi_label}</p> : null}
                 <div

@@ -8,6 +8,7 @@ import { BannerView, ErrorBox, number } from '../../components.ts';
 import { SOURCES, groupById, isSuppressed, lookupHistory } from '../../../lib/history.ts';
 import { wita } from '../../../lib/banner.ts';
 import { Icon } from '../../icons.tsx';
+import { CountdownCard, SkeletonRows, StatCard } from '../../ui.tsx';
 import { STATUS_LABEL, STATUS_RULE, statusFor } from '../../../lib/status.ts';
 import { compareSkd, parseScores, thresholds, type Part } from '../../../lib/score.ts';
 
@@ -128,7 +129,9 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
     return (
       <PageShell title="Detail formasi">
         <h1 className="visually-hidden">Detail formasi</h1>
-        <p className="hint">Memuat data portal.</p>
+        <div className="panel">
+          <SkeletonRows rows={5} />
+        </div>
       </PageShell>
     );
   }
@@ -163,8 +166,8 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
           {v.instansi} · {v.jenis}
         </p>
         {info ? (
-          <p style={{ margin: '12px 0 0' }}>
-            <span className={`status status-${info.status}`}>{STATUS_LABEL[info.status]}</span>{' '}
+          <p className="status-line">
+            <span className={`status status-${info.status}`}>{STATUS_LABEL[info.status]}</span>
             <span className="hint">
               Riwayat 2024: {number(info.peserta)} peserta SKD untuk {number(info.formasi)} kursi. {STATUS_RULE} Bukan
               prediksi 2026.
@@ -173,6 +176,16 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
         ) : null}
       </div>
       <Banner />
+
+      <section className="detail-stats" aria-label="Ringkasan formasi">
+        <StatCard tone="orange" icon="seat" label="Kebutuhan" value={`${number(v.jumlah)} kursi`} />
+        <StatCard tone="blue" icon="calendar" label="Rentang usia" value={`${v.usiaMin} sampai ${v.usiaMax}`} sub="tahun" />
+        <StatCard tone="green" icon="briefcase" label="Jenis formasi" value={v.jenis} sub={`kode jabatan ${v.jabatanKode}`} />
+        <StatCard tone="purple" icon="pin" label="Lokasi" value={`${number(v.lokasi.length)} lokasi`} sub={v.lokasi[0]} />
+      </section>
+      <div style={{ marginBottom: 24, maxWidth: 420 }}>
+        <CountdownCard />
+      </div>
 
       <dl className="deflist">
         <dt>Instansi</dt>

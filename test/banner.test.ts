@@ -65,6 +65,19 @@ test('banner never claims realtime', () => {
 });
 
 test('wita renders UTC+8 wall time', () => {
-  assert.equal(wita('2026-11-30T06:13:00Z'), '2026-11-30 14:13 WITA');
-  assert.equal(wita('2026-11-29T23:30:00Z'), '2026-11-30 07:30 WITA');
+  assert.equal(wita('2026-11-30T06:13:00Z'), '30 Nov 2026, 14:13 WITA');
+  assert.equal(wita('2026-11-29T23:30:00Z'), '30 Nov 2026, 07:30 WITA');
+  assert.ok(!wita('2026-11-30T06:13:00Z').includes('WIB'));
+});
+
+import { sourceNote } from '../lib/banner.ts';
+
+test('sourceNote is one line, one date format, tertunda only for snapshot', () => {
+  const snap = sourceNote(meta({ source: 'snapshot' }), 'snapshot');
+  assert.match(snap, /30 Nov 2026, 14:13 WITA/);
+  assert.match(snap, /Pembaruan otomatis sedang tertunda/);
+  assert.equal(snap.split('WITA').length - 1, 1);
+  const fresh = sourceNote(meta(), 'fresh');
+  assert.ok(!fresh.includes('tertunda'));
+  assert.match(sourceNote(meta({ invalid_rows: 2 }), 'fresh'), /2 baris dilewati/);
 });

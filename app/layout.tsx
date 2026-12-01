@@ -3,12 +3,20 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { FeedProvider } from './feed-provider.tsx';
 
-const inter = localFont({
-  src: './fonts/inter-latin.woff2',
-  weight: '400 600',
+const albert = localFont({
+  src: './fonts/albert-sans-latin.woff2',
+  weight: '100 900',
   style: 'normal',
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-albert',
+});
+
+const caveat = localFont({
+  src: './fonts/caveat-latin.woff2',
+  weight: '400',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-caveat',
 });
 
 export const metadata = {
@@ -18,7 +26,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className={inter.variable}>
+    <html lang="id" className={`${albert.variable} ${caveat.variable}`}>
       <body>
         <FeedProvider>{children}</FeedProvider>
       </body>

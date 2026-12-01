@@ -24,7 +24,7 @@ export function waktuWita(iso: string): { tanggal: string; jam: string } | null 
   };
 }
 
-const KEEP_UPPER = new Set(['PSTI', 'RI', 'TNI', 'POLRI', 'SDM', 'ASN', 'APBN', 'SPBE', 'BMN', 'PPPK', 'D', 'S', 'IT', 'TI', 'KPK', 'BNN', 'BIN']);
+const KEEP_UPPER = new Set(['PSTI', 'RI', 'TNI', 'POLRI', 'SDM', 'ASN', 'APBN', 'SPBE', 'BMN', 'PPPK', 'D', 'S', 'IT', 'TI', 'KPK', 'BNN', 'BIN', 'PTP']);
 const ROMAN = /^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/;
 const SMALL = new Set(['dan', 'di', 'ke', 'dari', 'untuk', 'yang', 'atau', 'pada', 'dalam', 'dengan']);
 

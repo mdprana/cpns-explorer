@@ -1,18 +1,14 @@
+import { waktuWita } from './format.ts';
 import type { FeedMeta } from './wire.ts';
 
 export const STALE_HOURS = 2;
 
 export type Banner = { kind: 'fresh' | 'stale' | 'snapshot'; text: string };
 
-/** Format an ISO instant as Indonesian WITA wall time (UTC+8). */
+/** The one site-wide date format: "30 Nov 2026, 14:13 WITA". Unparseable input is returned as is. */
 export function wita(iso: string): string {
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return iso;
-  const d = new Date(t + 8 * 3600_000);
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(
-    d.getUTCMinutes(),
-  )} WITA`;
+  const w = waktuWita(iso);
+  return w ? `${w.tanggal}, ${w.jam}` : iso;
 }
 
 export function ageHours(acquiredAt: string, nowMs: number): number {
@@ -45,4 +41,16 @@ export function banner(meta: FeedMeta, nowMs: number): Banner {
     };
   }
   return { kind: 'fresh', text: `Data portal diambil ${when}${skipped ? `. ${skipped}` : ''}` };
+}
+
+/** One honest source line: date and time once, "tertunda" only when the copy is a snapshot. */
+export function sourceNote(meta: FeedMeta, kind: Banner['kind']): string {
+  const when = wita(meta.acquired_at);
+  const head =
+    kind === 'snapshot'
+      ? `Salinan tersimpan dari portal SSCASN, diambil ${when}. Pembaruan otomatis sedang tertunda.`
+      : kind === 'stale'
+        ? `Data dari portal SSCASN, diambil ${when}. Pembaruan otomatis lebih lambat dari biasanya.`
+        : `Data dari portal SSCASN, diambil ${when}.`;
+  return meta.invalid_rows > 0 ? `${head} ${meta.invalid_rows} baris dilewati karena tidak valid.` : head;
 }

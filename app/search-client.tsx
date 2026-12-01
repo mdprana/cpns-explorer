@@ -6,13 +6,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useFeed } from './feed-provider.tsx';
 import { BannerView, ErrorBox, number } from './components.ts';
 import { Icon } from './icons.tsx';
+import { CountdownCard, SkeletonRows, StatCard, StatusBadge, jenjangLabels, lokasiText } from './ui.tsx';
 import { levelGroup, levelOf, normalizeKey, sameLevel } from '../lib/text.ts';
 import { distinctTokens, filterRows, type Filters, type Hit } from '../lib/match.ts';
 import { EMPTY, parseUrlState, serializeUrlState, type UrlState } from '../lib/urlstate.ts';
 import { aggregate } from '../lib/aggregate.ts';
 import { STATUSES, STATUS_LABEL, STATUS_RULE, statusCounts, statusMap, type Status } from '../lib/status.ts';
 import { titleCaps } from '../lib/format.ts';
-import type { Vacancy } from '../lib/wire.ts';
 
 const BATCH = 25;
 const MIN_TAB = 50;
@@ -41,35 +41,6 @@ function ErrorState() {
   return <ErrorBox kind={state.error?.kind ?? 'decode'} onRetry={retry} />;
 }
 
-function Kpi({ label, value, sub, small }: { label: string; value: string; sub?: string; small?: boolean }) {
-  return (
-    <div className="kpi-card">
-      <p className="kpi-label">{label}</p>
-      <p className={small ? 't-kpi-sm' : 't-kpi'} style={{ margin: 0 }}>
-        {value}
-      </p>
-      {sub ? <p className="kpi-sub">{sub}</p> : null}
-    </div>
-  );
-}
-
-function StatusBadge({ id }: { id: string }) {
-  const s = STATUS_MAP.get(id);
-  if (!s) {
-    return (
-      <span className="hint">
-        <span aria-hidden="true">-</span>
-        <span className="visually-hidden">Tidak ada data 2024 yang cocok persis</span>
-      </span>
-    );
-  }
-  return (
-    <span className={`status status-${s.status}`} title={`2024: ${number(s.peserta)} peserta SKD untuk ${number(s.formasi)} kursi`}>
-      {STATUS_LABEL[s.status]}
-    </span>
-  );
-}
-
 function RelatedTags({ tags }: { tags: string[] }) {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? tags : tags.slice(0, 1);
@@ -91,29 +62,16 @@ function RelatedTags({ tags }: { tags: string[] }) {
   );
 }
 
-function jenjangLabels(v: Vacancy): string[] {
-  const out = new Set<string>();
-  for (const t of v.pendidikan) {
-    const level = levelOf(normalizeKey(t));
-    if (level) out.add(levelGroup(level).label);
-  }
-  return [...out];
-}
-
-function lokasiText(v: Vacancy): string {
-  return v.lokasi.length > 3 ? `${v.lokasi.slice(0, 3).join(', ')}, dan ${v.lokasi.length - 3} lainnya` : v.lokasi.join(', ');
-}
-
 function ResultTable({ hits, related }: { hits: Hit[]; related: boolean }) {
   return (
-    <div className="table-scroll-container table-scroll">
+    <div className="table-scroll-container table-scroll" id={related ? undefined : "hasil"}>
       <table className="table-min-width">
         <colgroup>
           <col className="col-jab" />
-          <col style={{ width: 220 }} />
+          <col style={{ width: 196 }} />
           <col style={{ width: 112 }} />
           <col style={{ width: 76 }} />
-          <col style={{ width: 240 }} />
+          <col style={{ width: 300 }} />
           <col style={{ width: 84 }} />
           <col style={{ width: 120 }} />
         </colgroup>
@@ -160,7 +118,7 @@ function ResultTable({ hits, related }: { hits: Hit[]; related: boolean }) {
                     {levels.length > 3 ? <span className="hint">+{levels.length - 3}</span> : null}
                   </div>
                 </td>
-                <td className="num num-r t-medium">{number(v.jumlah)}</td>
+                <td className="num num-r">{number(v.jumlah)}</td>
                 <td>{lokasiText(v)}</td>
                 <td className="num nowrap">
                   {v.usiaMin}–{v.usiaMax}
@@ -291,6 +249,7 @@ export function SearchClient() {
 
   const totalExact = hit.exact.length;
   const totalSeats = hit.exact.reduce((s, h) => s + h.v.jumlah, 0);
+  const instansiCocok = useMemo(() => new Set(hit.exact.map((h) => h.v.instansi)).size, [hit]);
   const shown = Math.min(visible, totalExact);
   const pageRows = hit.exact.slice(0, shown);
   const relatedRows = hit.related.slice(0, 20);
@@ -355,32 +314,57 @@ export function SearchClient() {
       <Banner />
       {state.status === 'error' ? <ErrorState /> : null}
 
-      <section className="kpi-strip kpi-3" aria-label="Ringkasan data portal">
-        <Kpi label="Jumlah formasi" value={loaded ? number(totals.formasi) : '-'} sub="baris CPNS di portal" />
-        <Kpi label="Kursi" value={loaded ? number(totals.kursi) : '-'} sub="jumlah kebutuhan" />
-        <Kpi label="Instansi" value={loaded ? number(totals.instansi) : '-'} sub="yang sudah memuat formasi" />
-      </section>
-
-      <div className="tabs" role="group" aria-label="Jenjang pendidikan" title={TAB_NOTE}>
-        <button type="button" className="tab" aria-pressed={chipLevel === null} onClick={() => pickChip(null)}>
-          Semua
-          {loaded ? <span className="count-chip">{number(totals.formasi)}</span> : null}
-        </button>
-        {levelChips.filter((c) => c.count >= MIN_TAB || (chipLevel !== null && sameLevel(chipLevel, c.value))).map((chip) => (
-          <button
-            key={chip.key}
-            type="button"
-            className="tab"
-            aria-pressed={chipLevel !== null && sameLevel(chipLevel, chip.value)}
-            onClick={() => pickChip(chip.value)}
-          >
-            {chip.label}
-            <span className="count-chip" title={TAB_NOTE}>
-              {number(chip.count)}
-            </span>
-          </button>
-        ))}
+      <div className="cari-top">
+        <section className="stat-row" aria-label="Ringkasan hasil">
+          <StatCard
+            tone="orange"
+            icon="list"
+            label="Formasi cocok"
+            value={loaded ? number(totalExact) : '-'}
+            sub={loaded ? `dari ${number(totals.formasi)} baris CPNS di portal` : undefined}
+            share={loaded ? { part: totalExact, total: totals.formasi, of: 'formasi' } : undefined}
+          />
+          <StatCard
+            tone="blue"
+            icon="seat"
+            label="Kursi pada hasil"
+            value={loaded ? number(totalSeats) : '-'}
+            sub={loaded ? `dari ${number(totals.kursi)} kursi di portal` : undefined}
+            share={loaded ? { part: totalSeats, total: totals.kursi, of: 'kursi' } : undefined}
+          />
+          <StatCard
+            tone="green"
+            icon="building"
+            label="Instansi cocok"
+            value={loaded ? number(instansiCocok) : '-'}
+            sub={loaded ? `dari ${number(totals.instansi)} instansi di portal` : undefined}
+            share={loaded ? { part: instansiCocok, total: totals.instansi, of: 'instansi' } : undefined}
+          />
+        </section>
+        <CountdownCard />
       </div>
+
+      <div className="card">
+        <div className="chips" role="group" aria-label="Jenjang pendidikan" title={TAB_NOTE}>
+          <button type="button" className="chip" aria-pressed={chipLevel === null} onClick={() => pickChip(null)}>
+            Semua
+            {loaded ? <span className="count-chip">{number(totals.formasi)}</span> : null}
+          </button>
+          {levelChips.filter((c) => c.count >= MIN_TAB || (chipLevel !== null && sameLevel(chipLevel, c.value))).map((chip) => (
+            <button
+              key={chip.key}
+              type="button"
+              className="chip"
+              aria-pressed={chipLevel !== null && sameLevel(chipLevel, chip.value)}
+              onClick={() => pickChip(chip.value)}
+            >
+              {chip.label}
+              <span className="count-chip" title={TAB_NOTE}>
+                {number(chip.count)}
+              </span>
+            </button>
+          ))}
+        </div>
 
       <form className="toolbar" onSubmit={onSubmit} role="search" aria-label="Cari formasi">
         <div className="search-wrap">
@@ -427,7 +411,7 @@ export function SearchClient() {
             </ul>
           ) : null}
         </div>
-        <button type="submit" className="btn">
+        <button type="submit" className="btn btn-primary">
           Cari
         </button>
         <button
@@ -552,6 +536,8 @@ export function SearchClient() {
         </p>
       ) : null}
 
+      {state.status === 'loading' ? <SkeletonRows rows={6} /> : null}
+
       {totalExact > 0 ? <ResultTable hits={pageRows} related={false} /> : null}
 
       {visible < totalExact ? (
@@ -576,6 +562,7 @@ export function SearchClient() {
           <ResultTable hits={relatedRows} related />
         </details>
       ) : null}
+      </div>
     </>
   );
 }

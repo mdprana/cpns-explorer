@@ -1,59 +1,109 @@
 import type { ReactNode } from 'react';
 
-/** Hand-authored 24x24 line icons, drawn at 16px. No icon font or CDN. */
+/**
+ * Hand-authored 24x24 glyphs, drawn at 18-20px. No icon font or CDN.
+ * Stroke 1.75 with a partial tint fill on the main body, so they do not read as a thin outline set.
+ */
+const TINT = { fill: 'currentColor', fillOpacity: 0.16 } as const;
+
 const PATHS = {
-  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
-  search: (
+  home: (
     <>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20.5 20.5-4.6-4.6" />
+      <path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-6v5.5H5A1.5 1.5 0 0 1 3.5 19z" {...TINT} />
     </>
   ),
-  chart: <path d="M5 20v-9M12 20V4M19 20v-6" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" {...TINT} />
+      <path d="m20 20-4.9-4.9" />
+    </>
+  ),
+  chart: (
+    <>
+      <rect x="4" y="12" width="4" height="8" rx="1" {...TINT} />
+      <rect x="10" y="4" width="4" height="16" rx="1" {...TINT} />
+      <rect x="16" y="9" width="4" height="11" rx="1" {...TINT} />
+    </>
+  ),
   history: (
     <>
-      <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
-      <path d="M3.5 3.5v5h5M12 7.5V12l3 2" />
+      <circle cx="12" cy="12" r="8.5" {...TINT} />
+      <path d="M12 7.5V12l3 2" />
     </>
   ),
   info: (
     <>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="8.5" {...TINT} />
       <path d="M12 11v5M12 8h.01" />
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
-  chevronRight: <path d="m9 6 6 6-6 6" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
-  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   sliders: (
     <>
       <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-      <circle cx="15" cy="7" r="2" />
-      <circle cx="9" cy="17" r="2" />
+      <circle cx="15" cy="7" r="2" {...TINT} />
+      <circle cx="9" cy="17" r="2" {...TINT} />
     </>
   ),
   calendar: (
     <>
-      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" {...TINT} />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
     </>
   ),
   external: <path d="M14 4h6v6M20 4 10.5 13.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  cross: <path d="m7 7 10 10M17 7 7 17" />,
   refresh: (
     <>
       <path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5" />
       <path d="M20 4v4.5h-4.5" />
     </>
   ),
+  building: (
+    <>
+      <path d="M5 20.5V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5v15" {...TINT} />
+      <path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5v9M3.5 20.5h17M8.5 8h3M8.5 12h3M8.5 16h3" />
+    </>
+  ),
+  seat: (
+    <>
+      <circle cx="9" cy="8.5" r="3.5" {...TINT} />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0zM16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.3A6.5 6.5 0 0 1 21.5 20" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5" {...TINT} />
+      <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17" />
+    </>
+  ),
+  list: (
+    <>
+      <rect x="4" y="3.5" width="16" height="17" rx="2.5" {...TINT} />
+      <path d="M8 8.5h8M8 12.5h8M8 16.5h5" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z" {...TINT} />
+      <circle cx="12" cy="10" r="2.3" />
+    </>
+  ),
+  timer: (
+    <>
+      <circle cx="12" cy="13.5" r="7.5" {...TINT} />
+      <path d="M12 9.5v4l2.5 1.5M9.5 3h5" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;
 
-export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   return (
     <svg
       className="icon"
@@ -62,7 +112,7 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -73,12 +123,44 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   );
 }
 
-export function LogoMark({ size = 40 }: { size?: number }) {
+/** Own mark: a C and the three bars of an E on the brand orange. */
+export function LogoMark({ size = 36 }: { size?: number }) {
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <rect width="40" height="40" rx="12" fill="#1A1D25" />
-      <path d="M12 26V14h4.5a4 4 0 0 1 0 8H12" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="22" y="14" width="6" height="12" rx="1.5" fill="#fff" />
+      <rect width="40" height="40" rx="10" fill="#c74300" />
+      <path d="M17 13.5a7.5 7.5 0 1 0 0 13" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+      <path d="M23 13.5h8M23 20h6.5M23 26.5h8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Wordmark() {
+  return <span className="wordmark">cpnsexplorer</span>;
+}
+
+/** Hand-drawn wavy underline for the hero keyword. */
+export function Squiggle() {
+  return (
+    <svg className="squiggle" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M3 8c15-8 30-8 45 0s30 8 45 0 30-8 45 0 30 8 45 0 30-8 45 0 30 8 45 0 20-4 27-1" fill="none" stroke="#f05100" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Hand-drawn arrow from a sticker down to the search field. Both point down toward the search field; `flip` is the mirror used by the left-hand sticker. */
+export function StickerArrow({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      className={flip ? 'sticker-arrow sticker-arrow-r' : 'sticker-arrow sticker-arrow-l'}
+      width="44"
+      height="48"
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M3 4c22-1 34 12 34 35" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path d="M27 31 37 43 46 30" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

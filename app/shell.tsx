@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, LogoMark, type IconName } from './icons.tsx';
-import { useDaysLeft } from './use-days-left.ts';
-import { countdownText } from '../lib/countdown.ts';
+import { Icon, LogoMark, Wordmark, type IconName } from './icons.tsx';
+import { useFeed } from './feed-provider.tsx';
+import { wita } from '../lib/banner.ts';
 
 type NavItem = { href: string; label: string; icon: IconName; match: (p: string) => boolean };
 
@@ -18,29 +18,40 @@ const NAV: NavItem[] = [
   { href: '/about', label: 'Tentang', icon: 'info', match: (p) => p === '/about' },
 ];
 
-function Countdown() {
-  const days = useDaysLeft();
+function DataCard() {
+  const { state, meta, banner } = useFeed();
+  const fresh = banner?.kind === 'fresh';
+  const label =
+    state.status === 'error'
+      ? 'Data tidak dapat dimuat'
+      : !meta
+        ? 'Memuat data portal'
+        : fresh
+          ? 'Data segar'
+          : banner?.kind === 'snapshot'
+            ? 'Salinan tersimpan'
+            : 'Data mulai basi';
   return (
-    <div className="countdown" role="status">
-      <span className="pulse" aria-hidden="true" />
-      <p>
-        <strong>{countdownText(days)}.</strong>{' '}
-        <span className="countdown-note">Tanggal per sumber portal, cek ulang di SSCASN.</span>
+    <div className="data-card" role="status">
+      <p className="data-card-head">
+        <span className={fresh ? 'dot dot-live' : 'dot dot-warn'} aria-hidden="true" />
+        {label}
       </p>
+      {meta ? <p className="data-card-note">{wita(meta.acquired_at)}</p> : null}
     </div>
   );
 }
 
-export function SiteFooter() {
+export function DashFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="dash-footer">
       <p>
-        Situs informasional. Tidak berafiliasi dengan BKN atau instansi mana pun. Verifikasi selalu
-        ke portal SSCASN resmi.
+        Situs informasional. Tidak berafiliasi dengan BKN atau instansi mana pun. Verifikasi selalu ke portal SSCASN
+        resmi.
       </p>
       <p>
-        Riwayat 2024 adalah catatan historis, bukan prediksi 2026. Situs ini tidak memberi angka
-        prediksi kelulusan, peringkat, atau jaminan hasil.
+        Riwayat 2024 adalah catatan historis, bukan prediksi 2026. Situs ini tidak memberi angka prediksi kelulusan,
+        peringkat, atau jaminan hasil.
       </p>
     </footer>
   );
@@ -66,12 +77,9 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
   return (
     <div className="app">
       <aside id="sidebar" className={open ? 'active' : undefined} aria-label="Menu situs">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <LogoMark size={48} />
-          <span className="brand-text">
-            <span className="t-brand">CPNS explorer</span>
-            <span className="brand-sub">Data portal SSCASN</span>
-          </span>
+        <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="cpnsexplorer, ke beranda">
+          <LogoMark size={36} />
+          <Wordmark />
         </Link>
         <nav aria-label="Navigasi utama">
           <ul className="nav-list">
@@ -86,7 +94,7 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                   >
-                    <Icon name={item.icon} />
+                    <Icon name={item.icon} size={20} />
                     <span className="nav-label">{item.label}</span>
                   </Link>
                 </li>
@@ -94,9 +102,7 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
             })}
           </ul>
         </nav>
-        <p className="sidebar-note">
-          Tidak berafiliasi dengan BKN. Selalu cocokkan formasi final di sscasn.bkn.go.id.
-        </p>
+        <DataCard />
       </aside>
       {open ? <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" /> : null}
 
@@ -111,19 +117,22 @@ export function PageShell({ title, wide = false, children }: { title: string; wi
             aria-controls="sidebar"
             onClick={() => setOpen((o) => !o)}
           >
-            <Icon name={open ? 'close' : 'menu'} />
+            <Icon name={open ? 'close' : 'menu'} size={20} />
           </button>
-          <p className="t-page topbar-title">{title}</p>
+          <p className="topbar-title">{title}</p>
           <span className="spacer" />
-          <a className="btn btn-secondary portal-link" href="https://sscasn.bkn.go.id" rel="noopener noreferrer">
-            <Icon name="external" />
+          <a
+            className="btn btn-primary portal-link"
+            href="https://sscasn.bkn.go.id"
+            rel="noopener noreferrer"
+            aria-label="Portal SSCASN (tab baru)"
+          >
+            <Icon name="external" size={16} />
             <span className="portal-label">Portal SSCASN</span>
-            <span className="visually-hidden"> (tab baru)</span>
           </a>
         </header>
-        <Countdown />
         <main className={wide ? 'page page-wide' : 'page'}>{children}</main>
-        <SiteFooter />
+        <DashFooter />
       </div>
     </div>
   );

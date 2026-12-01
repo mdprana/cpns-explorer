@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PageShell } from '../shell.tsx';
 
-export const metadata = { title: 'Tentang — CPNS explorer' };
+export const metadata = { title: 'Tentang | CPNS explorer' };
 
 export default function About() {
   return (

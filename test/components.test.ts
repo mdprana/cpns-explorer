@@ -21,7 +21,7 @@ const NOW = Date.parse('2026-11-30T06:13:00Z');
 test('banner renders the acquisition line for fresh live data', () => {
   const html = renderToString(createElement(BannerView, { banner: banner(meta(), NOW) }));
   assert.ok(html.includes('Data portal diambil'));
-  assert.ok(html.includes('2026-11-30 14:13 WITA'));
+  assert.ok(html.includes('30 Nov 2026, 14:13 WITA'));
   assert.ok(html.includes('role="status"'));
 });
 
