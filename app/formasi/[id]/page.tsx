@@ -8,21 +8,17 @@ import { filterPlacements, groupFormasi, groupKey } from '../../../lib/formasi.t
 import type { Vacancy } from '../../../lib/wire.ts';
 import { PageShell } from '../../shell.tsx';
 import { Timeline } from '../../timeline.tsx';
-import { BannerView, ErrorBox, number } from '../../components.ts';
+import { ErrorBox, number } from '../../components.ts';
 import { SOURCES, groupById, isSuppressed, lookupHistory } from '../../../lib/history.ts';
 import { wita } from '../../../lib/banner.ts';
 import { Icon } from '../../icons.tsx';
-import { CountdownCard, SkeletonRows, jenjangLevels } from '../../ui.tsx';
+import { Chip, InstansiTile, SkeletonRows, gajiRange, jenjangChips, skbTone } from '../../ui.tsx';
+import { SKB_UNOFFICIAL_NOTE, skbFor, skbStatusLabel } from '../../skb.ts';
 import { STATUS_LABEL, STATUS_RULE, statusFor } from '../../../lib/status.ts';
 import { titleCaps } from '../../../lib/format.ts';
 import { compareSkd, parseScores, thresholds, type Part } from '../../../lib/score.ts';
 
 const SUPPRESSED_TEXT = 'jumlah terlalu kecil untuk ditampilkan';
-
-function Banner() {
-  const { banner } = useFeed();
-  return <BannerView banner={banner} />;
-}
 
 function ScoreInput({ groupId }: { groupId: string | null }) {
   const group = groupId ? groupById(groupId) : undefined;
@@ -116,27 +112,42 @@ function ScoreInput({ groupId }: { groupId: string | null }) {
   );
 }
 
+const PAGE = 20;
+
+/** "Penempatan 2026": searchable, grouped by the unit under the instansi, each row shows its seat count. */
 function Placements({ rows, vacancy }: { rows: Vacancy[]; vacancy: Vacancy }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const groups = useMemo(() => groupFormasi(rows).groups, [rows]);
   const group = groups.get(groupKey(vacancy))!;
   const matches = filterPlacements(group.rows, query);
-  const education = [...new Set(group.rows.flatMap((v) => v.pendidikan))];
-  return <section className="detail-section" aria-labelledby="placements-heading">
-    <h2 id="placements-heading">Jabatan ini di seluruh penempatan</h2>
-    <p>{number(group.seats)} kursi, {number(group.rows.length)} baris penempatan. Total seluruh kelompok, tidak mengikuti filter pencarian.</p>
-    <p>Cakupan pendidikan kelompok: {education.join(', ') || 'Tidak disebut portal'}. Tidak berlaku untuk semua penempatan.</p>
-    <label htmlFor="placement-search">Cari lokasi, pendidikan, atau jenis</label>
-    <input id="placement-search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
-    <p>{number(matches.length)} dari {number(group.rows.length)} baris penempatan, {number(matches.reduce((sum, v) => sum + v.jumlah, 0))} kursi cocok.</p>
-    {!matches.length && <p>Tidak ada penempatan cocok. <button type="button" onClick={() => { setQuery(''); setPage(0); }}>Hapus pencarian</button></p>}
-    <ul className="placement-list">{matches.slice(page * 20, page * 20 + 20).map((v) => <li key={v.id}>
-      <Link href={`/formasi/${v.id}`}>{v.lokasi.join(', ') || 'Lokasi tidak disebut portal'}</Link> {v.id === vacancy.id && <strong>Penempatan dibuka</strong>}
-      <p>{v.pendidikan.join(', ') || 'Pendidikan tidak disebut portal'} · {v.jenis} · {number(v.jumlah)} kursi</p>
-      <CompareCheck vacancy={v} />
-    </li>)}</ul>
-    {matches.length > 20 && <div><button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Sebelumnya</button> Halaman {page + 1} dari {Math.ceil(matches.length / 20)} <button type="button" disabled={(page + 1) * 20 >= matches.length} onClick={() => setPage(page + 1)}>Berikutnya</button></div>}
+  const visible = matches.slice(page * PAGE, page * PAGE + PAGE);
+  const byUnit = new Map<string, Vacancy[]>();
+  for (const v of visible) {
+    const unit = v.lokasi[1] ?? v.lokasi[0] ?? 'Lokasi tidak disebut portal';
+    byUnit.set(unit, [...(byUnit.get(unit) ?? []), v]);
+  }
+  return <section className="detail-card" aria-labelledby="placements-heading">
+    <h2 id="placements-heading">Penempatan 2026</h2>
+    <p className="hint">{number(group.seats)} kursi di {number(group.rows.length)} penempatan. Total seluruh kelompok, tidak mengikuti pencarian di bawah.</p>
+    <div className="field">
+      <label htmlFor="placement-search">Cari lokasi, pendidikan, atau jenis</label>
+      <input id="placement-search" type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
+    </div>
+    <p className="hint" role="status">{number(matches.length)} dari {number(group.rows.length)} penempatan cocok, {number(matches.reduce((sum, v) => sum + v.jumlah, 0))} kursi.</p>
+    {!matches.length && <p>Tidak ada penempatan cocok. <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setQuery(''); setPage(0); }}>Hapus pencarian</button></p>}
+    {[...byUnit].map(([unit, list]) => <div className="pl-group" key={unit}>
+      <h3 className="pl-unit">{unit}</h3>
+      <ul className="placement-list">{list.map((v) => <li key={v.id}>
+        <div className="pl-main">
+          <Link href={`/formasi/${v.id}`}>{v.lokasi.slice(2).join(' / ') || v.lokasi[0] || 'Lokasi tidak disebut portal'}</Link>{' '}
+          {v.id === vacancy.id && <Chip tone="neutral">Sedang dibuka</Chip>}
+          <p className="hint">{v.pendidikan.join(', ') || 'Pendidikan tidak disebut portal'} · {v.jenis}</p>
+        </div>
+        <span className="pl-seats"><strong>{number(v.jumlah)}</strong> kursi</span>
+      </li>)}</ul>
+    </div>)}
+    {matches.length > PAGE && <div className="pl-pager"><button type="button" className="btn btn-secondary btn-sm" disabled={page === 0} onClick={() => setPage(page - 1)}>Sebelumnya</button> <span>Halaman {page + 1} dari {Math.ceil(matches.length / PAGE)}</span> <button type="button" className="btn btn-secondary btn-sm" disabled={(page + 1) * PAGE >= matches.length} onClick={() => setPage(page + 1)}>Berikutnya</button></div>}
   </section>;
 }
 
@@ -180,21 +191,38 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
   const v = vacancy;
   const source = group ? SOURCES[group.source] : null;
   const info = statusFor(v.id);
+  const grp = groupFormasi(rows).groups.get(groupKey(v))!;
+  const skb = skbFor(v.instansi);
 
   return (
     <PageShell
       title={titleCaps(v.jabatan)}
       headingInPage
+      statusExtra={<Timeline compact />}
       topbarBack={{ href: '/cari', label: 'Kembali ke pencarian' }}
     >
-      <div className="page-head">
-        <p className="detail-eyebrow">Detail formasi</p>
-        <h1 className="detail-title">{titleCaps(v.jabatan)}</h1>
-        <p className="lede">
-          {v.instansi} · {v.jenis}
-        </p>
+      <section className="detail-hero" aria-labelledby="detail-title">
+        <InstansiTile instansi={v.instansi} size={64} />
+        <div className="dh-text">
+          <p className="detail-eyebrow">Detail formasi</p>
+          <h1 className="detail-title" id="detail-title">{titleCaps(v.jabatan)}</h1>
+          <p className="lede">{v.instansi}</p>
+        </div>
+        <div className="dh-side">
+          <p className="vac-quota dh-quota">
+            <span className="vac-quota-n">{number(grp.seats)}</span>
+            <span className="vac-quota-l">kuota 2026</span>
+          </p>
+          <CompareCheck groupKey={groupKey(v)} label={`${titleCaps(v.jabatan)}, ${v.instansi}`} long />
+        </div>
+        <div className="vac-chips dh-chips">
+          {jenjangChips(grp.rows).map((l) => <Chip key={l.label} tone={l.tone}>{l.label}</Chip>)}
+          {gajiRange(grp.rows) ? <Chip tone="green">{gajiRange(grp.rows)}</Chip> : null}
+          <Chip tone="neutral">{Math.min(...grp.rows.map((r) => r.usiaMin))}-{Math.max(...grp.rows.map((r) => r.usiaMax))} th</Chip>
+          <Chip tone="neutral">{number(grp.rows.length)} penempatan</Chip>
+        </div>
         {info ? (
-          <p className="status-line">
+          <p className="status-line dh-status">
             <span className={`status status-${info.status}`}>{STATUS_LABEL[info.status]}</span>
             <span className="hint">
               Riwayat 2024: {number(info.peserta)} peserta SKD untuk {number(info.formasi)} kursi. {STATUS_RULE} Bukan
@@ -202,56 +230,26 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
             </span>
           </p>
         ) : null}
-      </div>
-      <Banner />
-      <Timeline compact />
-      <CompareCheck vacancy={v} />
+      </section>
 
       <div className="detail-grid">
         <div className="detail-main">
-          <section className="detail-stats" aria-label="Ringkasan formasi">
-            <div className="mini-card">
-              <p className="mini-label">Kebutuhan</p>
-              <p className="mini-value">{number(v.jumlah)} kursi</p>
+          <section className="detail-card skb-box" data-status={skb.status} aria-labelledby="h-skb">
+            <h2 id="h-skb">Info SKB</h2>
+            <div className="vac-chips">
+              {skb.types.map((t) => <Chip key={t} tone={skbTone(t)}>{t}</Chip>)}
+              <Chip tone={skb.status === 'belum-resmi' ? 'amber' : skb.status === 'resmi' ? 'green' : 'neutral'}>{skbStatusLabel(skb.status)}</Chip>
             </div>
-            <div className="mini-card">
-              <p className="mini-label">Rentang usia</p>
-              <p className="mini-value">
-                {v.usiaMin} sampai {v.usiaMax}
-              </p>
-              <p className="mini-sub">tahun</p>
-            </div>
-            <div className="mini-card">
-              <p className="mini-label">Jenis formasi</p>
-              <p className="mini-value">{v.jenis}</p>
-              <p className="mini-sub">kode jabatan {v.jabatanKode}</p>
-            </div>
-            <div className="mini-card">
-              <p className="mini-label">Lokasi</p>
-              <p className="mini-value">{number(v.lokasi.length)} lokasi</p>
-              <p className="mini-sub">{v.lokasi[0] ?? 'Tidak disebut portal'}</p>
-            </div>
-            <div className="mini-card">
-              <p className="mini-label">Jenjang</p>
-              <p className="mini-value">{jenjangLevels(v).join(', ') || 'Tidak disebut'}</p>
-              <p className="mini-sub">{v.jenjang.join(', ') || 'Tidak disebut portal'}</p>
-            </div>
-            <div className="mini-card">
-              <p className="mini-label">Penghasilan</p>
-              <p className="mini-value">
-                {v.gajiMin === null || v.gajiMax === null
-                  ? 'Tidak tersedia'
-                  : `Rp ${number(v.gajiMin)} – ${number(v.gajiMax)}`}
-              </p>
-              <p className="mini-sub">sesuai yang ditampilkan portal</p>
-            </div>
+            {skb.status === 'belum-resmi' ? <p className="skb-warn">{SKB_UNOFFICIAL_NOTE}</p> : null}
+            {skb.status === 'belum-ada' ? <p className="hint">Belum ada info SKB untuk instansi ini. Cek pengumuman instansi.</p> : null}
+            {skb.source ? <p className="hint">Sumber: {skb.source}.{skb.status === 'resmi' ? ' Tetap cek pengumuman instansi untuk perubahan.' : ''}</p> : null}
+            <p className="hint"><strong>Bukan verifikasi resmi.</strong> Selalu cocokkan dengan pengumuman instansi.</p>
+            <p className="hint">Jadwal per instansi ada di <Link href="/#jadwal-seleksi">linimasa seleksi</Link>.</p>
           </section>
-
           <Placements rows={rows} vacancy={v} />
+
           <section className="detail-section" aria-labelledby="h-syarat">
             <h2 id="h-syarat">Persyaratan</h2>
-            <p>SKB/CAT 2026: Belum terverifikasi dari pengumuman resmi</p>
-            <p>TOEFL 2026: Belum terverifikasi dari pengumuman resmi</p>
             <p className="hint">Persyaratan berikut berasal dari portal.</p>
             {v.syarat.length === 0 ? (
               <p className="hint">Tidak disebut portal.</p>
@@ -475,42 +473,6 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
           </p>
         </div>
 
-        <aside className="detail-side" aria-label="Ringkasan pendaftaran dan riwayat 2024">
-          <CountdownCard />
-          <section className="side-card" aria-labelledby="h-detail-riwayat">
-            <h2 className="side-card-head" id="h-detail-riwayat">
-              <span className="side-icon">
-                <Icon name="history" size={18} />
-              </span>
-              Riwayat 2024
-            </h2>
-            {info ? (
-              <>
-                <p style={{ margin: '0 0 8px' }}>
-                  <span className={`status status-${info.status}`}>{STATUS_LABEL[info.status]}</span>
-                </p>
-                <p className="side-stat-copy">
-                  <strong>{number(info.peserta)}</strong> peserta SKD untuk <strong>{number(info.formasi)}</strong> kursi
-                  pada 2024.
-                </p>
-                <a className="side-more" href="#riwayat-2024">
-                  Lihat tabel 2024
-                  <Icon name="arrowRight" size={14} />
-                </a>
-              </>
-            ) : (
-              <>
-                <p className="side-stat-copy">
-                  Belum ada data 2024 yang cocok persis untuk formasi ini.
-                </p>
-                <Link className="side-more" href="/riwayat-2024">
-                  Pelajari data 2024
-                  <Icon name="arrowRight" size={14} />
-                </Link>
-              </>
-            )}
-          </section>
-        </aside>
       </div>
     </PageShell>
   );

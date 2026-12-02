@@ -26,7 +26,14 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className={`${albert.variable} ${caveat.variable}`}>
+    <html lang="id" className={`${albert.variable} ${caveat.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('cpns-nav')==='collapsed')document.documentElement.dataset.nav='collapsed'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <FeedProvider>{children}</FeedProvider>
       </body>

@@ -119,21 +119,83 @@ export function initials(name: string): string {
 import { getInstansiLogo } from '../lib/instansi-logo.ts';
 
 /** Instansi tile: logo if available, otherwise initials fallback. */
-export function InstansiTile({ instansi }: { instansi: string }) {
+export function InstansiTile({ instansi, size = 56 }: { instansi: string; size?: number }) {
   const logo = getInstansiLogo(instansi);
+  const style = { width: size, height: size };
   if (logo) {
     return (
-      <span className="vac-tile vac-tile-logo" aria-hidden="true">
+      <span className="vac-tile vac-tile-logo" style={style} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt="" width={40} height={40} loading="lazy" />
+        <img src={logo} alt="" width={size} height={size} loading="lazy" />
       </span>
     );
   }
   return (
-    <span className="vac-tile" aria-hidden="true">
+    <span className="vac-tile" style={style} aria-hidden="true">
       {initials(instansi)}
     </span>
   );
+}
+
+export type ChipTone =
+  | 'blue' | 'sky' | 'cyan' | 'indigo' | 'fuchsia' | 'rose' | 'lime' | 'stone'
+  | 'green' | 'purple' | 'teal' | 'amber' | 'orange' | 'yellow' | 'neutral';
+
+export function Chip({ tone, title, children }: { tone: ChipTone; title?: string; children: ReactNode }) {
+  return (
+    <span className="chip-t" data-tone={tone} title={title}>
+      {children}
+    </span>
+  );
+}
+
+const LEVEL_SHORT: Record<string, [string, ChipTone]> = {
+  'S-1': ['S1', 'indigo'], 'S-2': ['S2', 'purple'], 'S-3': ['S3', 'fuchsia'],
+  'D-I': ['D1', 'lime'], 'D-III': ['D3', 'teal'], 'D-IV': ['D4', 'yellow'],
+  PROFESI: ['Profesi', 'rose'], DOKTER: ['Profesi', 'rose'],
+  SLTA: ['SMA/SMK', 'stone'], SMA: ['SMA/SMK', 'stone'], SMK: ['SMA/SMK', 'stone'], SMU: ['SMA/SMK', 'stone'],
+};
+
+/** Short jenjang label and hue, e.g. D-IV -> D4 (yellow). Unknown codes stay neutral. */
+export function levelChip(level: string): { label: string; tone: ChipTone } {
+  const hit = LEVEL_SHORT[level];
+  return hit ? { label: hit[0], tone: hit[1] } : { label: level, tone: 'neutral' };
+}
+
+/** Distinct short jenjang chips for a set of vacancies, in portal order. */
+export function jenjangChips(rows: readonly Vacancy[]): { label: string; tone: ChipTone }[] {
+  const seen = new Set<string>();
+  const out: { label: string; tone: ChipTone }[] = [];
+  for (const v of rows) {
+    for (const level of jenjangLevels(v)) {
+      const c = levelChip(level);
+      if (seen.has(c.label)) continue;
+      seen.add(c.label);
+      out.push(c);
+    }
+  }
+  return out;
+}
+
+export function skbTone(type: string): ChipTone {
+  const t = type.toLowerCase();
+  if (t.includes('non-cat')) return 'sky';
+  if (t.includes('cat')) return 'blue';
+  if (t.includes('psikotes')) return 'cyan';
+  return 'sky';
+}
+
+/** Salary chip text from several rows: lowest min to highest max. */
+export function gajiRange(rows: readonly Vacancy[]): string | null {
+  let lo: number | null = null;
+  let hi: number | null = null;
+  for (const v of rows) {
+    if (v.gajiMin === null || v.gajiMax === null) continue;
+    lo = lo === null ? v.gajiMin : Math.min(lo, v.gajiMin);
+    hi = hi === null ? v.gajiMax : Math.max(hi, v.gajiMax);
+  }
+  if (lo === null || hi === null) return null;
+  return lo === hi ? `Rp ${juta(lo)}` : `Rp ${juta(lo)} – ${juta(hi)}`;
 }
 
 /** Rupiah in millions with Indonesian decimals, e.g. 6360320 -> "6,36 jt". */
@@ -159,22 +221,24 @@ export function gajiText(v: Vacancy): string {
   return v.gajiMin === v.gajiMax ? `Rp ${number(v.gajiMin)}` : `Rp ${number(v.gajiMin)} sampai Rp ${number(v.gajiMax)}`;
 }
 
-export function CountdownCard(): ReactNode {
+/** Slim inline pill: registration deadline and days left. */
+export function CountdownPill(): ReactNode {
   const days = useDaysLeft();
-  const big = days === null ? '21 Des' : days < 0 ? 'Ditutup' : days === 0 ? 'Hari ini' : `${number(days)} hari`;
+  const close = CLOSE_LABEL.replace('Desember', 'Des');
+  const tail = days === null ? '' : days < 0 ? ' · sudah ditutup' : days === 0 ? ' · hari ini' : ` · ${number(days)} hari lagi`;
   return (
-    <aside className="countdown-card" aria-label="Batas pendaftaran">
-      <span className="countdown-icon">
-        <Icon name="timer" size={20} />
+    <a
+      className="sbar-pill"
+      href="https://sscasn.bkn.go.id"
+      rel="noopener noreferrer"
+      title="Tanggal menurut sumber portal. Cek ulang di SSCASN sebelum mendaftar."
+    >
+      <Icon name="timer" size={14} />
+      <span>
+        Pendaftaran ditutup {close}
+        {tail}
       </span>
-      <p className="countdown-label">Pendaftaran CPNS 2026 ditutup {CLOSE_LABEL}</p>
-      <p className="countdown-big">{days !== null && days > 0 ? `${big} lagi` : big}</p>
-      <p className="countdown-note">Tanggal menurut sumber portal. Cek ulang di SSCASN sebelum mendaftar.</p>
-      <a className="countdown-link" href="https://sscasn.bkn.go.id" rel="noopener noreferrer">
-        Buka portal SSCASN
-        <Icon name="external" size={16} />
-        <span className="visually-hidden"> (tab baru)</span>
-      </a>
-    </aside>
+      <span className="visually-hidden"> (tab baru)</span>
+    </a>
   );
 }

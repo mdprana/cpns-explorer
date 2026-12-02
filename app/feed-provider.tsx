@@ -6,9 +6,8 @@ import {
   fetchFeed, initialState, toErrorState, type FeedResult, type FeedState,
 } from '../lib/client-feed.ts';
 import { banner, type Banner } from '../lib/banner.ts';
-import { availableSelection, readSelection, toggleSelection } from '../lib/formasi.ts';
+import { availableSelection, groupFormasi, readSelection, toggleSelection } from '../lib/formasi.ts';
 import { Compare } from './compare.tsx';
-import type { Vacancy } from '../lib/wire.ts';
 
 export type FeedContextValue = {
   state: FeedState;
@@ -39,14 +38,14 @@ export function FeedProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     Promise.resolve().then(() => {
-      setSelected(readSelection(() => sessionStorage.getItem('cpns-compare-v1')));
+      setSelected(readSelection(() => sessionStorage.getItem('cpns-compare-v2')));
       setHydrated(true);
     });
   }, []);
 
   useEffect(() => {
     if (!hydrated || state.status !== 'ready' || !state.result) return;
-    const available = new Set(state.result.rows.map((v: Vacancy) => v.id));
+    const available = new Set(groupFormasi(state.result.rows).groups.keys());
     Promise.resolve().then(() => setSelected((ids) => {
       const valid = availableSelection(ids, available);
       if (valid.length !== ids.length) setNotice('Formasi tersimpan yang tidak tersedia telah dihapus.');
@@ -56,7 +55,7 @@ export function FeedProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    try { sessionStorage.setItem('cpns-compare-v1', JSON.stringify(selected)); } catch { return; }
+    try { sessionStorage.setItem('cpns-compare-v2', JSON.stringify(selected)); } catch { return; }
   }, [hydrated, selected]);
 
   const toggle = useCallback((id: string) => {

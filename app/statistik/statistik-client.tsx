@@ -3,16 +3,16 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useFeed } from '../feed-provider.tsx';
-import { BannerView, ErrorBox, number } from '../components.ts';
+import { ErrorBox, number } from '../components.ts';
 import { BarList } from '../bars.tsx';
 import { Icon } from '../icons.tsx';
-import { CountdownCard, Skeleton, StatCard } from '../ui.tsx';
+import { Skeleton, StatCard } from '../ui.tsx';
 import { aggregate, percent } from '../../lib/aggregate.ts';
 import { STATUSES, STATUS_LABEL, STATUS_RULE, statusCounts } from '../../lib/status.ts';
 import { wita } from '../../lib/banner.ts';
 
 export function StatistikClient() {
-  const { state, rows, meta, banner, retry } = useFeed();
+  const { state, rows, meta, retry } = useFeed();
   const agg = useMemo(() => (rows ? aggregate(rows, 10) : null), [rows]);
   const perStatus = useMemo(() => (rows ? statusCounts(rows.map((r) => r.id)) : null), [rows]);
 
@@ -34,7 +34,6 @@ export function StatistikClient() {
           instansi yang sudah memuat formasinya di portal.
         </p>
       </div>
-      <BannerView banner={banner} />
 
       {/* Loading skeleton for stat row */}
       {!agg ? (
@@ -131,7 +130,6 @@ export function StatistikClient() {
 
           {/* Right rail – countdown + riwayat 2024 */}
           <aside className="stat-rail">
-            <CountdownCard />
             <section className="side-card" aria-labelledby="h-detail-riwayat">
               <h2 className="side-card-head" id="h-detail-riwayat">
                 <span className="side-icon">

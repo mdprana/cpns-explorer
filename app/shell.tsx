@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { Icon, LogoMark, Wordmark, type IconName } from './icons.tsx';
 import { useFeed } from './feed-provider.tsx';
 import { wita } from '../lib/banner.ts';
+import { CountdownPill } from './ui.tsx';
 
 type NavItem = { href: string; label: string; icon: IconName; match: (p: string) => boolean };
 
@@ -18,7 +19,8 @@ const NAV: NavItem[] = [
   { href: '/about', label: 'Tentang', icon: 'info', match: (p) => p === '/about' },
 ];
 
-function DataCard() {
+/** The one status bar: data date (WITA), feed-health note, registration deadline. */
+function StatusBar({ dataDate, extra }: { dataDate: boolean; extra?: ReactNode }) {
   const { state, meta, banner } = useFeed();
   const fresh = banner?.kind === 'fresh';
   const label =
@@ -26,19 +28,36 @@ function DataCard() {
       ? 'Data tidak dapat dimuat'
       : !meta
         ? 'Memuat data portal'
-        : fresh
-          ? 'Data segar'
-          : banner?.kind === 'snapshot'
-            ? 'Salinan tersimpan'
-            : 'Data mulai basi';
+        : dataDate
+          ? `Data portal per ${wita(meta.acquired_at)}`
+          : fresh
+            ? 'Data portal terbaru'
+            : 'Data portal tersimpan';
+  const warn =
+    state.status === 'error' || !banner || fresh
+      ? null
+      : banner.kind === 'snapshot'
+        ? 'Salinan tersimpan. Server SSCASN BKN tidak merespons.'
+        : 'Data mulai basi. Server SSCASN BKN tidak merespons.';
+  const dotOnly = !dataDate && fresh && state.status !== 'error';
+  const skipped = dataDate && meta && meta.invalid_rows > 0 ? `${meta.invalid_rows} formasi tidak ditampilkan (data tidak lengkap di portal).` : null;
   return (
-    <div className="data-card" role="status">
-      <p className="data-card-head">
-        <span className={fresh ? 'dot dot-live' : 'dot dot-warn'} aria-hidden="true" />
-        {label}
-      </p>
-      {meta ? <p className="data-card-note">{wita(meta.acquired_at)}</p> : null}
-      <p className="data-card-foot">Tidak berafiliasi dengan BKN</p>
+    <div className="sbar" role="status">
+      {dotOnly ? (
+        <span className="sbar-item" title={label} aria-label={label} role="img">
+          <span className="dot dot-live" aria-hidden="true" />
+        </span>
+      ) : (
+        <span className="sbar-item">
+          <span className={fresh ? 'dot dot-live' : 'dot dot-warn'} aria-hidden="true" />
+          {label}
+        </span>
+      )}
+      {warn ? <span className="sbar-item sbar-warn">{warn}</span> : null}
+      {skipped ? <span className="sbar-item sbar-note" title={skipped}>{meta!.invalid_rows} formasi disembunyikan</span> : null}
+      {extra}
+      <span className="spacer" />
+      <CountdownPill />
     </div>
   );
 }
@@ -67,6 +86,8 @@ export function PageShell({
   subtitle,
   wide = false,
   headingInPage = false,
+  dataDate = true,
+  statusExtra,
   topbarBack,
   children,
 }: {
@@ -74,12 +95,32 @@ export function PageShell({
   subtitle?: ReactNode;
   wide?: boolean;
   headingInPage?: boolean;
+  dataDate?: boolean;
+  statusExtra?: ReactNode;
   topbarBack?: { href: string; label: string };
   children: ReactNode;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    // Reads pre-paint DOM state after mount; must not run during render (hydration-safe).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCollapsed(document.documentElement.dataset.nav === 'collapsed');
+  }, []);
+
+  const toggleCollapsed = () => {
+    const next = !collapsed;
+    setCollapsed(next);
+    if (next) document.documentElement.dataset.nav = 'collapsed';
+    else delete document.documentElement.dataset.nav;
+    try {
+      localStorage.setItem('cpns-nav', next ? 'collapsed' : 'expanded');
+    } catch {}
+  };
+  const collapseLabel = collapsed ? 'Perluas menu' : 'Minimalkan menu';
 
   useEffect(() => {
     if (!open) return;
@@ -95,11 +136,24 @@ export function PageShell({
   return (
     <div className="app">
       <aside id="sidebar" className={open ? 'active' : undefined} aria-label="Menu situs">
-        <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="CPNS Explorer, ke beranda">
-          <LogoMark size={32} />
-          <Wordmark />
-        </Link>
-        <nav aria-label="Navigasi utama">
+        <div className="brand-row">
+          <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="CPNS Explorer, ke beranda">
+            <LogoMark size={32} />
+            <Wordmark />
+          </Link>
+          <button
+            type="button"
+            className="nav-collapse-btn"
+            aria-label={collapseLabel}
+            title={collapseLabel}
+            aria-expanded={!collapsed}
+            aria-controls="main-nav"
+            onClick={toggleCollapsed}
+          >
+            <Icon name="panel" size={18} />
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Navigasi utama">
           <ul className="nav-list">
             {NAV.map((item) => {
               const active = item.match(pathname);
@@ -108,7 +162,6 @@ export function PageShell({
                   <Link
                     href={item.href}
                     className="nav-item"
-                    title={item.label}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                   >
@@ -120,7 +173,6 @@ export function PageShell({
             })}
           </ul>
         </nav>
-        <DataCard />
       </aside>
       {open ? <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" /> : null}
 
@@ -149,7 +201,7 @@ export function PageShell({
               {subtitle}
             </div>
           ) : null}
-          <span className="spacer" />
+          <StatusBar dataDate={dataDate} extra={statusExtra} />
           <a
             className="btn btn-secondary portal-link"
             href="https://sscasn.bkn.go.id"

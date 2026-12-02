@@ -33,6 +33,28 @@ export function groupFormasi(rows: readonly Vacancy[]) {
   return { groups, collisions: [...titles].filter(([, names]) => names.size > 1).map(([pair]) => pair) };
 }
 
+export type GroupSummary = {
+  key: string; instansi: string; jabatan: string; jabatanKode: string;
+  seats: number; placements: number; pendidikan: string[];
+  gajiMin: number | null; gajiMax: number | null; gajiUnknown: number;
+  usiaMin: number; usiaMax: number; jenis: string[];
+};
+
+export function summarizeGroup(g: FormasiGroup): GroupSummary {
+  const known = g.rows.filter((v) => v.gajiMin !== null && v.gajiMax !== null);
+  return {
+    key: g.key, instansi: g.instansi, jabatan: g.jabatan, jabatanKode: g.jabatanKode,
+    seats: g.seats, placements: g.rows.length,
+    pendidikan: [...new Set(g.rows.flatMap((v) => v.pendidikan))],
+    gajiMin: known.length ? Math.min(...known.map((v) => v.gajiMin!)) : null,
+    gajiMax: known.length ? Math.max(...known.map((v) => v.gajiMax!)) : null,
+    gajiUnknown: g.rows.length - known.length,
+    usiaMin: Math.min(...g.rows.map((v) => v.usiaMin)),
+    usiaMax: Math.max(...g.rows.map((v) => v.usiaMax)),
+    jenis: [...new Set(g.rows.map((v) => v.jenis))],
+  };
+}
+
 export function filterPlacements(rows: readonly Vacancy[], query: string): Vacancy[] {
   if (!query.trim()) return [...rows];
   return rows.filter((v) => matchLokasi(v, query) || matchWords(v.pendidikan.join(' '), query) || matchWords(v.jenis, query));
