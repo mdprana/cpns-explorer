@@ -3,7 +3,11 @@
 import Link from 'next/link';
 import { use, useMemo, useState } from 'react';
 import { useFeed } from '../../feed-provider.tsx';
+import { CompareCheck } from '../../compare.tsx';
+import { filterPlacements, groupFormasi, groupKey } from '../../../lib/formasi.ts';
+import type { Vacancy } from '../../../lib/wire.ts';
 import { PageShell } from '../../shell.tsx';
+import { Timeline } from '../../timeline.tsx';
 import { BannerView, ErrorBox, number } from '../../components.ts';
 import { SOURCES, groupById, isSuppressed, lookupHistory } from '../../../lib/history.ts';
 import { wita } from '../../../lib/banner.ts';
@@ -112,6 +116,30 @@ function ScoreInput({ groupId }: { groupId: string | null }) {
   );
 }
 
+function Placements({ rows, vacancy }: { rows: Vacancy[]; vacancy: Vacancy }) {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(0);
+  const groups = useMemo(() => groupFormasi(rows).groups, [rows]);
+  const group = groups.get(groupKey(vacancy))!;
+  const matches = filterPlacements(group.rows, query);
+  const education = [...new Set(group.rows.flatMap((v) => v.pendidikan))];
+  return <section className="detail-section" aria-labelledby="placements-heading">
+    <h2 id="placements-heading">Jabatan ini di seluruh penempatan</h2>
+    <p>{number(group.seats)} kursi, {number(group.rows.length)} baris penempatan. Total seluruh kelompok, tidak mengikuti filter pencarian.</p>
+    <p>Cakupan pendidikan kelompok: {education.join(', ') || 'Tidak disebut portal'}. Tidak berlaku untuk semua penempatan.</p>
+    <label htmlFor="placement-search">Cari lokasi, pendidikan, atau jenis</label>
+    <input id="placement-search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
+    <p>{number(matches.length)} dari {number(group.rows.length)} baris penempatan, {number(matches.reduce((sum, v) => sum + v.jumlah, 0))} kursi cocok.</p>
+    {!matches.length && <p>Tidak ada penempatan cocok. <button type="button" onClick={() => { setQuery(''); setPage(0); }}>Hapus pencarian</button></p>}
+    <ul className="placement-list">{matches.slice(page * 20, page * 20 + 20).map((v) => <li key={v.id}>
+      <Link href={`/formasi/${v.id}`}>{v.lokasi.join(', ') || 'Lokasi tidak disebut portal'}</Link> {v.id === vacancy.id && <strong>Penempatan dibuka</strong>}
+      <p>{v.pendidikan.join(', ') || 'Pendidikan tidak disebut portal'} · {v.jenis} · {number(v.jumlah)} kursi</p>
+      <CompareCheck vacancy={v} />
+    </li>)}</ul>
+    {matches.length > 20 && <div><button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Sebelumnya</button> Halaman {page + 1} dari {Math.ceil(matches.length / 20)} <button type="button" disabled={(page + 1) * 20 >= matches.length} onClick={() => setPage(page + 1)}>Berikutnya</button></div>}
+  </section>;
+}
+
 export default function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { state, rows, meta } = useFeed();
@@ -176,6 +204,8 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
         ) : null}
       </div>
       <Banner />
+      <Timeline compact />
+      <CompareCheck vacancy={v} />
 
       <div className="detail-grid">
         <div className="detail-main">
@@ -217,8 +247,12 @@ export default function Detail({ params }: { params: Promise<{ id: string }> }) 
             </div>
           </section>
 
+          <Placements rows={rows} vacancy={v} />
           <section className="detail-section" aria-labelledby="h-syarat">
             <h2 id="h-syarat">Persyaratan</h2>
+            <p>SKB/CAT 2026: Belum terverifikasi dari pengumuman resmi</p>
+            <p>TOEFL 2026: Belum terverifikasi dari pengumuman resmi</p>
+            <p className="hint">Persyaratan berikut berasal dari portal.</p>
             {v.syarat.length === 0 ? (
               <p className="hint">Tidak disebut portal.</p>
             ) : (

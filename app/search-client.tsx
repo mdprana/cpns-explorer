@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useFeed } from './feed-provider.tsx';
+import { CompareCheck } from './compare.tsx';
 import { BannerView, ErrorBox, number } from './components.ts';
 import { Icon } from './icons.tsx';
 import { CountdownCard, jenjangLevels, gajiChip, InstansiTile } from './ui.tsx';
@@ -161,6 +162,7 @@ function VacancyCard({ hit }: { hit: Hit }) {
           </span>
         </div>
       </Link>
+      <CompareCheck vacancy={v} />
     </li>
   );
 }

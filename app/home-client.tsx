@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useFeed } from './feed-provider.tsx';
+import { Timeline } from './timeline.tsx';
 import { ErrorBox, number } from './components.ts';
 import { Icon, LogoMark, Squiggle, StickerArrow, Wordmark } from './icons.tsx';
 import { Skeleton, StatusBadge, gajiText, jenjangLabels, lokasiText } from './ui.tsx';
@@ -825,6 +826,7 @@ export function HomeClient() {
       <Header />
       <main>
         <Hero rows={rows} />
+        <Timeline />
         <StatBar />
         <Why />
         <Fitur />
