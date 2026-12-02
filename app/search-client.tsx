@@ -81,17 +81,9 @@ function groupHits(hits: Hit[]): Group[] {
   return [...map.values()];
 }
 
-const levelBody = (t: string) => {
-  const key = normalizeKey(t);
-  const level = levelOf(key);
-  return level ? key.slice(level.length).trim() : key;
-};
-
-function TagRow({ label, tags, query }: { label: string; tags: string[]; query: string }) {
-  const want = normalizeKey(query);
-  const shown = tags.filter((t) => levelBody(t) !== want && normalizeKey(t) !== want);
-  if (shown.length === 0) return null;
-  const visible = shown.slice(0, 2);
+function TagRow({ label, tags }: { label: string; tags: string[] }) {
+  if (tags.length === 0) return null;
+  const visible = tags.slice(0, 2);
   return (
     <div className="vac-tags">
       <span className="hint">{label}</span>
@@ -100,7 +92,7 @@ function TagRow({ label, tags, query }: { label: string; tags: string[]; query: 
           {t}
         </span>
       ))}
-      {shown.length > visible.length ? <span className="hint">+{shown.length - visible.length}</span> : null}
+      {tags.length > visible.length ? <span className="hint">+{tags.length - visible.length}</span> : null}
     </div>
   );
 }
@@ -120,7 +112,7 @@ function fitJurusan(list: string[]): string[] {
 }
 
 /** One jabatan card (all placements of that jabatan in the result). Link and compare toggle are separate controls. */
-function VacancyCard({ group, query }: { group: Group; query: string }) {
+function VacancyCard({ group }: { group: Group }) {
   const v = group.rep;
   const levels = jenjangChips(group.rows);
   const gaji = gajiRange(group.rows);
@@ -189,8 +181,8 @@ function VacancyCard({ group, query }: { group: Group; query: string }) {
           <p className="vac-edu">Pendidikan tidak disebut portal.</p>
         )}
 
-        <TagRow label="Cocok:" tags={group.exact} query={query} />
-        <TagRow label="Mirip:" tags={group.related} query={query} />
+        <TagRow label="Cocok:" tags={group.exact} />
+        <TagRow label="Mirip:" tags={group.related} />
 
         <div className="vac-actions">
           <Link
@@ -831,7 +823,7 @@ export function SearchClient() {
         {total > 0 ? (
           <ul className="card-list">
             {pageRows.map((g) => (
-              <VacancyCard key={g.key} group={g} query={text} />
+              <VacancyCard key={g.key} group={g} />
             ))}
           </ul>
         ) : null}
@@ -855,7 +847,7 @@ export function SearchClient() {
             <p className="hint">Nama jurusan mirip, bukan otomatis memenuhi syarat. Cek ijazah dan PermenPAN/instansi.</p>
             <ul className="card-list">
               {relatedGroups.slice(0, 20).map((g) => (
-                <VacancyCard key={g.key} group={g} query={text} />
+                <VacancyCard key={g.key} group={g} />
               ))}
             </ul>
           </details>
