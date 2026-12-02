@@ -126,13 +126,16 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   );
 }
 
-/** Own mark: a C and the three bars of an E on the brand orange. */
+/** Own mark: an orange compass needle framed by the letter C. */
 export function LogoMark({ size = 36 }: { size?: number }) {
   return (
-    <svg className="logo-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <rect width="40" height="40" rx="10" fill="#c74300" />
-      <path d="M17 13.5a7.5 7.5 0 1 0 0 13" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-      <path d="M23 13.5h8M23 20h6.5M23 26.5h8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    <svg className="logo-mark" width={size} height={size} viewBox="34 44 180 168" aria-hidden="true" focusable="false">
+      <path d="M150 71a64 64 0 1 0 0 114" fill="none" stroke="#E8490C" strokeWidth="23" strokeLinecap="round" />
+      <path
+        fill="#E8490C"
+        fillRule="evenodd"
+        d="M198 74c3-1 6 2 5 5l-28 72a9 9 0 0 1-5 5l-53 12c-3 1-6-2-5-5l9-56a9 9 0 0 1 5-5l72-28ZM148 116a13 13 0 1 0 0 26 13 13 0 0 0 0-26Z"
+      />
     </svg>
   );
 }
