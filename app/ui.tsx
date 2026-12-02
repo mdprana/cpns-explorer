@@ -116,6 +116,26 @@ export function initials(name: string): string {
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
+import { getInstansiLogo } from '../lib/instansi-logo.ts';
+import Image from 'next/image';
+
+/** Instansi tile: logo if available, otherwise initials fallback. */
+export function InstansiTile({ instansi }: { instansi: string }) {
+  const logo = getInstansiLogo(instansi);
+  if (logo) {
+    return (
+      <span className="vac-tile vac-tile-logo" aria-hidden="true">
+        <Image src={logo} alt="" width={40} height={40} unoptimized />
+      </span>
+    );
+  }
+  return (
+    <span className="vac-tile" aria-hidden="true">
+      {initials(instansi)}
+    </span>
+  );
+}
+
 /** Rupiah in millions with Indonesian decimals, e.g. 6360320 -> "6,36 jt". */
 export function juta(n: number): string {
   const v = n / 1_000_000;

@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useFeed } from './feed-provider.tsx';
 import { BannerView, ErrorBox, number } from './components.ts';
 import { Icon } from './icons.tsx';
-import { CountdownCard, jenjangLevels, gajiChip, initials } from './ui.tsx';
+import { CountdownCard, jenjangLevels, gajiChip, InstansiTile } from './ui.tsx';
 import { levelGroup, levelOf, normalizeKey, sameLevel } from '../lib/text.ts';
 import { distinctTokens, filterRows, type Filters, type Hit } from '../lib/match.ts';
 import {
@@ -91,9 +91,7 @@ function VacancyCard({ hit }: { hit: Hit }) {
     <li>
       <Link href={`/formasi/${v.id}`} className="vac-card">
         <div className="vac-row1">
-          <span className="vac-tile" aria-hidden="true">
-            {initials(v.instansi)}
-          </span>
+          <InstansiTile instansi={v.instansi} />
           <span className="vac-head">
             <span className="vac-title">{titleCaps(v.jabatan)}</span>
             <span className="vac-meta">

@@ -52,7 +52,7 @@ test('snapshot banner wins over live age rule', () => {
 test('banner surfaces skipped invalid rows', () => {
   const b = banner(meta({ invalid_rows: 3 }), NOW);
   assert.equal(b.kind, 'fresh');
-  assert.match(b.text, /3 baris dilewati karena tidak valid/);
+  assert.match(b.text, /3 formasi tidak ditampilkan/);
 });
 
 test('banner never claims realtime', () => {
@@ -79,5 +79,5 @@ test('sourceNote is one line, one date format, outage cause only for snapshot an
   assert.equal(snap.split('WITA').length - 1, 1);
   const fresh = sourceNote(meta(), 'fresh');
   assert.ok(!fresh.includes('tidak merespons'));
-  assert.match(sourceNote(meta({ invalid_rows: 2 }), 'fresh'), /2 baris dilewati/);
+  assert.match(sourceNote(meta({ invalid_rows: 2 }), 'fresh'), /2 formasi tidak ditampilkan/);
 });

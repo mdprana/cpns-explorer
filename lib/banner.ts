@@ -23,7 +23,7 @@ export function ageHours(acquiredAt: string, nowMs: number): number {
  */
 export function banner(meta: FeedMeta, nowMs: number): Banner {
   const when = wita(meta.acquired_at);
-  const skipped = meta.invalid_rows > 0 ? `${meta.invalid_rows} baris dilewati karena tidak valid.` : '';
+  const skipped = meta.invalid_rows > 0 ? `${meta.invalid_rows} formasi tidak ditampilkan (data tidak lengkap di portal).` : '';
   if (meta.source === 'snapshot') {
     return {
       kind: 'snapshot',
@@ -52,5 +52,5 @@ export function sourceNote(meta: FeedMeta, kind: Banner['kind']): string {
       : kind === 'stale'
         ? `Data dari portal SSCASN, diambil ${when}. Server SSCASN BKN sedang tidak merespons, jadi data belum bisa diperbarui.`
         : `Data dari portal SSCASN, diambil ${when}.`;
-  return meta.invalid_rows > 0 ? `${head} ${meta.invalid_rows} baris dilewati karena tidak valid.` : head;
+  return meta.invalid_rows > 0 ? `${head} ${meta.invalid_rows} formasi tidak ditampilkan (data tidak lengkap di portal).` : head;
 }
