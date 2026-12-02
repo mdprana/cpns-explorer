@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const csp = [
   "default-src 'self'",
-  "img-src 'self' data: https://upload.wikimedia.org",
+  "img-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline'",
   "frame-ancestors 'none'",

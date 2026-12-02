@@ -117,7 +117,6 @@ export function initials(name: string): string {
 }
 
 import { getInstansiLogo } from '../lib/instansi-logo.ts';
-import Image from 'next/image';
 
 /** Instansi tile: logo if available, otherwise initials fallback. */
 export function InstansiTile({ instansi }: { instansi: string }) {
@@ -125,7 +124,8 @@ export function InstansiTile({ instansi }: { instansi: string }) {
   if (logo) {
     return (
       <span className="vac-tile vac-tile-logo" aria-hidden="true">
-        <Image src={logo} alt="" width={40} height={40} unoptimized />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} alt="" width={40} height={40} loading="lazy" />
       </span>
     );
   }
