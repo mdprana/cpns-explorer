@@ -81,14 +81,14 @@ function groupHits(hits: Hit[]): Group[] {
   return [...map.values()];
 }
 
-function TagRow({ label, tags }: { label: string; tags: string[] }) {
+function TagRow({ label, variant, tags }: { label: string; variant: 'exact' | 'related'; tags: string[] }) {
   if (tags.length === 0) return null;
   const visible = tags.slice(0, 2);
   return (
     <div className="vac-tags">
       <span className="hint">{label}</span>
       {visible.map((t) => (
-        <span className="tag-s" key={t} title={t}>
+        <span className={variant === 'exact' ? 'tag-s tag-s--exact' : 'tag-s'} key={t} title={t}>
           {t}
         </span>
       ))}
@@ -181,8 +181,8 @@ function VacancyCard({ group }: { group: Group }) {
           <p className="vac-edu">Pendidikan tidak disebut portal.</p>
         )}
 
-        <TagRow label="Cocok:" tags={group.exact} />
-        <TagRow label="Mirip:" tags={group.related} />
+        <TagRow label="Cocok:" variant="exact" tags={group.exact} />
+        <TagRow label="Mirip:" variant="related" tags={group.related} />
 
         <div className="vac-actions">
           <Link
